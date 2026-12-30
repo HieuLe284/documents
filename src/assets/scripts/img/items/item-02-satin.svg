@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600">
+  <defs>
+    <radialGradient id="g02" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#b6b9be"/><stop offset="52%" stop-color="#484b50"/><stop offset="100%" stop-color="#09090a"/>
+    </radialGradient>
+    <linearGradient id="c02" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3e5e8"/><stop offset="48%" stop-color="#a5a8ad"/><stop offset="100%" stop-color="#3c3f44"/>
+    </linearGradient>
+    <linearGradient id="fl02" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#09090a" stop-opacity="0"/><stop offset="22%" stop-color="#080809" stop-opacity="0.88"/><stop offset="100%" stop-color="#050506"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="600" fill="url(#g02)"/>
+  <rect y="438" width="840" height="162" fill="url(#fl02)"/>
+  <ellipse cx="420" cy="462" rx="245" ry="20" fill="#000" opacity="0.78"/>
+  <rect x="210" y="472" width="420" height="82" rx="26" fill="#a9abae" opacity="0.16"/>
+  <rect x="224" y="122" width="420" height="330" rx="34" fill="#1b1c1f"/>
+  <rect x="206" y="112" width="420" height="330" rx="34" fill="url(#c02)" stroke="#ffffff" stroke-opacity="0.58" stroke-width="2.5"/>
+  <rect x="238" y="144" width="356" height="224" rx="18" fill="#101113" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <circle cx="268" cy="176" r="6" fill="#a9abae"/>
+  <text x="286" y="181" fill="#f5f2ea" fill-opacity="0.52" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="3">SYSTEMD · UBUNTU</text>
+  <text x="264" y="256" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="52" font-weight="600">systemctl</text>
+  <text x="264" y="310" fill="#dcc590" font-family="ui-monospace, Menlo, monospace" font-size="20">$ systemctl reload nginx</text>
+  <text x="264" y="346" fill="#f5f2ea" fill-opacity="0.55" font-family="-apple-system, Inter, sans-serif" font-size="15">Quản lý dịch vụ, daemon &amp; boot units</text>
+  <text x="594" y="408" text-anchor="end" fill="#17181a" fill-opacity="0.72" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="3">SATIN SILVER</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+  <defs>
+    <linearGradient id="gl1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3a2f1e"/>
+      <stop offset="60%" stop-color="#181511"/>
+      <stop offset="100%" stop-color="#0b0a09"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#gl1)"/>
+  <rect x="32" y="34" width="416" height="292" rx="18" fill="#0d0c0b" stroke="#c9a961" stroke-opacity="0.35"/>
+  <text x="56" y="88" fill="#c9a961" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="600">#!/usr/bin/env bash</text>
+  <text x="56" y="128" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="16">trap 'rm -rf "$TMP"' EXIT</text>
+  <text x="56" y="166" fill="#9ad19c" font-family="ui-monospace, Menlo, monospace" font-size="16">TMP="$(mktemp -d)"</text>
+  <text x="56" y="204" fill="#7eb8f5" font-family="ui-monospace, Menlo, monospace" font-size="16">awk -F, '{s+=$3} END{print s}'</text>
+  <text x="56" y="244" fill="#f5f2ea" fill-opacity="0.65" font-family="ui-monospace, Menlo, monospace" font-size="15">chmod 700 "$TMP"</text>
+  <text x="56" y="290" fill="#dcc590" font-family="Georgia, serif" font-style="italic" font-size="22">Shellfolio Snippet #01</text>
+</svg>

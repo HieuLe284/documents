@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600">
+  <defs>
+    <radialGradient id="g15" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#deb035"/><stop offset="52%" stop-color="#61460a"/><stop offset="100%" stop-color="#0a0803"/>
+    </radialGradient>
+    <linearGradient id="c15" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecc459"/><stop offset="48%" stop-color="#c8961e"/><stop offset="100%" stop-color="#543b06"/>
+    </linearGradient>
+    <linearGradient id="fl15" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a0803" stop-opacity="0"/><stop offset="22%" stop-color="#080603" stop-opacity="0.88"/><stop offset="100%" stop-color="#050403"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="600" fill="url(#g15)"/>
+  <rect y="438" width="840" height="162" fill="url(#fl15)"/>
+  <ellipse cx="420" cy="462" rx="245" ry="20" fill="#000" opacity="0.78"/>
+  <rect x="210" y="472" width="420" height="82" rx="26" fill="#c8961e" opacity="0.22"/>
+  <rect x="224" y="122" width="420" height="330" rx="34" fill="#2b1e04"/>
+  <rect x="206" y="112" width="420" height="330" rx="34" fill="url(#c15)" stroke="#fff0c0" stroke-opacity="0.65" stroke-width="2.5"/>
+  <rect x="238" y="144" width="356" height="224" rx="18" fill="#100e09" stroke="#e8c362" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="268" cy="176" r="6" fill="#ecc459"/>
+  <text x="286" y="181" fill="#f5f2ea" fill-opacity="0.52" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="3">DEBIAN / UBUNTU · 1998</text>
+  <text x="264" y="264" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="78" font-weight="600">apt</text>
+  <text x="264" y="314" fill="#f2d484" font-family="ui-monospace, Menlo, monospace" font-size="20">$ apt-get install -y jq</text>
+  <text x="264" y="346" fill="#f5f2ea" fill-opacity="0.55" font-family="-apple-system, Inter, sans-serif" font-size="15">Quản lý gói phần mềm Ubuntu tự động</text>
+  <text x="594" y="408" text-anchor="end" fill="#1c1403" fill-opacity="0.78" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="3">ANTIQUE GOLD</text>
+</svg>

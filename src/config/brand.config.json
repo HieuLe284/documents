@@ -1,0 +1,55 @@
+{
+  "brand": {
+    "name": "Rustfolio",
+    "slug": "rustfolio",
+    "wordmark": "RUSTFOLIO",
+    "monogram": "R",
+    "handle": "@rustfolio.rs",
+    "email": "docs@rustfolio.rs",
+    "tagline": "Nghệ thuật lập trình hệ thống bằng Rust.",
+    "itemSingular": "lệnh Rust",
+    "itemPlural": "lệnh Rust",
+    "makerPlural": "nhóm chủ đề",
+    "collectionNoun": "kho lệnh",
+    "firstTabLabel": "Kho lệnh"
+  },
+  "phoneHome": {
+    "greeting": "Rust Core",
+    "collectionLabel": "KHO LỆNH RUST",
+    "totalValue": "150 lệnh",
+    "statsSummary": ["13 nhóm", "Đối chiếu C++", "Edition 2024"],
+    "heroCardSlot": "hero",
+    "peekCardSlot": "yellow"
+  },
+  "hero": {
+    "plate03Raw": "assets/seq/plate-03.svg",
+    "plate01Raw": "assets/seq/plate-01.svg",
+    "plate02Raw": null,
+    "topExtendRatio": 0.075,
+    "shiftXRatio": 0.015,
+    "floorHorizonY": 0.77
+  },
+  "heroCards": [
+    { "slot": "hero",   "itemKey": "item-01-ivory",  "brand": "RUST FOUNDATION", "model": "Ownership",    "meta": "2015 · Ivory Studio · Zero-Cost",     "price": "NO GC",   "paint": "#d9d2c0" },
+    { "slot": "red",    "itemKey": "item-05-red",    "brand": "ERROR MODEL",     "model": "Result<T,E>",  "meta": "2015 · Carmine Red · Operator ?",     "price": "SAFE",    "paint": "#b5161a" },
+    { "slot": "green",  "itemKey": "item-06-green",  "brand": "BORROW CHECKER",  "model": "&mut Borrow",  "meta": "2015 · Racing Green · Exclusive",     "price": "STATIC",  "paint": "#1f6b3f" },
+    { "slot": "blue",   "itemKey": "item-07-blue",   "brand": "FUTURE CORE",     "model": "async/.await", "meta": "2019 · Royal Cobalt · Zero-Alloc",    "price": "ASYNC",   "paint": "#1240c4" },
+    { "slot": "yellow", "itemKey": "item-09-yellow", "brand": "CRATE ENGINE",    "model": "cargo",        "meta": "2014 · Canary Yellow · Build/Test",   "price": "CLI",     "paint": "#d7a205" },
+    { "slot": "silver", "itemKey": "item-08-silver", "brand": "NULL-FREE STD",   "model": "Option<T>",    "meta": "2015 · Brushed Silver · Some/None",   "price": "NO NULL", "paint": "#a7a9ad" },
+    { "slot": "black",  "itemKey": "item-10-black",  "brand": "RAW SYSTEMS",     "model": "unsafe / FFI", "meta": "2015 · Obsidian Black · extern C",    "price": "LOW-LVL", "paint": "#3c3c3c" },
+    { "slot": "tall",   "itemKey": "item-02-satin",  "brand": "STD ALLOC",       "model": "Vec<T>",       "meta": "2015 · Satin Silver · Heap Array",    "price": "O(1)",    "paint": "#a9abae" }
+  ],
+  "slideshow": [
+    "item-07-blue",
+    "item-13-chrome",
+    "item-09-yellow",
+    "item-06-green",
+    "item-05-red",
+    "item-01-ivory"
+  ],
+  "stories": [
+    { "slug": "story-01", "source": "assets/img/stories/story-01.svg" },
+    { "slug": "story-02", "source": "assets/img/stories/story-02.svg" },
+    { "slug": "story-03", "source": "assets/img/stories/story-03.svg" }
+  ]
+}

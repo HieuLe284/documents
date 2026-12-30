@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="cyc" cx="49%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#dfd3be"/>
+      <stop offset="40%" stop-color="#c9b796"/>
+      <stop offset="76%" stop-color="#9c8868"/>
+      <stop offset="100%" stop-color="#6f5e46"/>
+    </radialGradient>
+    <linearGradient id="ivory" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf6ee"/>
+      <stop offset="42%" stop-color="#eee6d7"/>
+      <stop offset="80%" stop-color="#d9ceba"/>
+      <stop offset="100%" stop-color="#c2b49b"/>
+    </linearGradient>
+    <linearGradient id="crimson" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d41c24"/>
+      <stop offset="100%" stop-color="#8f0e14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#cyc)"/>
+  <ellipse cx="940" cy="842" rx="310" ry="30" fill="#1b140c" fill-opacity="0.38"/>
+  <rect x="702" y="252" width="528" height="588" rx="40" fill="#8f7d62"/>
+  <rect x="676" y="243" width="528" height="588" rx="40" fill="url(#ivory)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="3"/>
+  <rect x="726" y="298" width="428" height="258" rx="20" fill="#121210" stroke="#78684e" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="760" y="362" fill="#c9a961" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="600">fn main() -&gt; Result&lt;()&gt; {</text>
+  <text x="760" y="408" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="22">  let mut v = vec![1, 2, 3];</text>
+  <text x="760" y="454" fill="#d9d2c0" font-family="ui-monospace, Menlo, monospace" font-size="22">  cargo build --release</text>
+  <text x="760" y="500" fill="#c9a961" font-family="ui-monospace, Menlo, monospace" font-size="22">}</text>
+  <rect x="726" y="592" width="96" height="86" rx="16" fill="url(#crimson)"/>
+  <rect x="836" y="592" width="96" height="86" rx="16" fill="#f6f1e6" stroke="#c5b79f"/>
+  <rect x="946" y="592" width="96" height="86" rx="16" fill="#f6f1e6" stroke="#c5b79f"/>
+  <rect x="1056" y="592" width="96" height="86" rx="16" fill="#f6f1e6" stroke="#c5b79f"/>
+  <text x="774" y="643" text-anchor="middle" fill="#faf6ee" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="600">fn</text>
+  <text x="884" y="643" text-anchor="middle" fill="#2a231a" font-family="ui-monospace, Menlo, monospace" font-size="20">let</text>
+  <text x="994" y="643" text-anchor="middle" fill="#2a231a" font-family="ui-monospace, Menlo, monospace" font-size="19">match</text>
+  <text x="1104" y="643" text-anchor="middle" fill="#2a231a" font-family="ui-monospace, Menlo, monospace" font-size="19">&amp;mut</text>
+  <text x="940" y="810" text-anchor="middle" fill="#443624" fill-opacity="0.62" font-family="-apple-system, Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="6">RUST · RUSTFOLIO MK.I</text>
+</svg>

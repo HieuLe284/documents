@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="65%"><stop offset="0%" stop-color="#b5b9be"/><stop offset="55%" stop-color="#4d5157"/><stop offset="100%" stop-color="#0b0c0e"/></radialGradient>
+    <linearGradient id="fl" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#080807" stop-opacity="0"/><stop offset="22%" stop-color="#080807" stop-opacity="0.82"/><stop offset="100%" stop-color="#050504"/></linearGradient>
+  </defs>
+  <rect width="840" height="600" fill="url(#bg)"/>
+  <rect y="430" width="840" height="170" fill="url(#fl)"/>
+  <ellipse cx="420" cy="436" rx="240" ry="22" fill="#000" fill-opacity="0.68"/>
+  <rect x="176" y="106" width="504" height="312" rx="34" fill="#000" fill-opacity="0.5"/>
+  <rect x="160" y="96" width="504" height="312" rx="34" fill="#8b8f96" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2.5"/>
+  <rect x="196" y="132" width="432" height="240" rx="20" fill="#101113" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <circle cx="234" cy="168" r="7" fill="#c7cbd1"/>
+  <text x="256" y="174" fill="#f5f2ea" fill-opacity="0.56" font-family="-apple-system, Inter, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4">STD ALLOC · HEAP</text>
+  <text x="228" y="256" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="68" font-weight="700">Vec&lt;T&gt;</text>
+  <text x="228" y="304" fill="#dcc590" font-family="ui-monospace, Menlo, monospace" font-size="22">let mut v = vec![1, 2, 3];</text>
+  <text x="228" y="342" fill="#f5f2ea" fill-opacity="0.54" font-family="-apple-system, Inter, Arial, sans-serif" font-size="17">Mảng động liên tiếp · Tương đương std::vector</text>
+</svg>

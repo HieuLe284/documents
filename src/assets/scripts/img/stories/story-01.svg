@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="781" viewBox="0 0 1400 781">
+  <defs>
+    <linearGradient id="st1bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e99ca6"/>
+      <stop offset="48%" stop-color="#c43456"/>
+      <stop offset="100%" stop-color="#8e0f38"/>
+    </linearGradient>
+    <linearGradient id="st1obj" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f23045"/>
+      <stop offset="55%" stop-color="#b81024"/>
+      <stop offset="100%" stop-color="#610714"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="781" fill="url(#st1bg)"/>
+  <!-- Razor-sharp solid black diagonal cast shadow (Taschen editorial graphic style) -->
+  <polygon points="480,620 960,620 560,781 120,781" fill="#080205"/>
+  <polygon points="480,175 960,175 840,620 360,620" fill="#080205" opacity="0.22"/>
+  <!-- Sculpted Crimson Bell Labs /bin/sh Tape & Terminal Plate -->
+  <rect x="468" y="138" width="496" height="482" rx="34" fill="#3b050d"/>
+  <rect x="444" y="124" width="496" height="482" rx="34" fill="url(#st1obj)" stroke="#ffd6dc" stroke-opacity="0.45" stroke-width="3"/>
+  <rect x="488" y="170" width="408" height="248" rx="18" fill="#120407" stroke="#f5b8c2" stroke-opacity="0.28" stroke-width="2"/>
+  <text x="524" y="246" fill="#ff9ca8" font-family="ui-monospace, Menlo, monospace" font-size="30" font-weight="600">#!/bin/sh</text>
+  <text x="524" y="302" fill="#f7e9ec" font-family="ui-monospace, Menlo, monospace" font-size="24">if [ -f "$1" ]; then</text>
+  <text x="524" y="346" fill="#f7e9ec" fill-opacity="0.78" font-family="ui-monospace, Menlo, monospace" font-size="24">  cat "$1" | wc -l</text>
+  <text x="524" y="390" fill="#ff9ca8" font-family="ui-monospace, Menlo, monospace" font-size="24">fi</text>
+  <circle cx="536" cy="512" r="44" fill="#1a0509" stroke="#f5b8c2" stroke-opacity="0.45" stroke-width="3"/>
+  <circle cx="536" cy="512" r="14" fill="#e99ca6"/>
+  <circle cx="654" cy="512" r="44" fill="#1a0509" stroke="#f5b8c2" stroke-opacity="0.45" stroke-width="3"/>
+  <circle cx="654" cy="512" r="14" fill="#e99ca6"/>
+  <text x="890" y="502" text-anchor="end" fill="#ffe0e5" font-family="Georgia, serif" font-style="italic" font-size="38">Unix V7</text>
+  <text x="890" y="542" text-anchor="end" fill="#ffe0e5" fill-opacity="0.7" font-family="-apple-system, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="4">BELL LABS · 1977</text>
+</svg>

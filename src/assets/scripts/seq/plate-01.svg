@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="aura1" cx="53%" cy="42%" r="34%">
+      <stop offset="0%" stop-color="#dab87c" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#9e8050" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11100e"/>
+      <stop offset="50%" stop-color="#1c1813"/>
+      <stop offset="85%" stop-color="#3f3527"/>
+      <stop offset="100%" stop-color="#15130f"/>
+    </linearGradient>
+    <linearGradient id="rim1" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f2d69b" stop-opacity="0.04"/>
+      <stop offset="65%" stop-color="#e5c382" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#fff0cc" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#0a0a0a"/>
+  <rect width="1920" height="1080" fill="url(#aura1)"/>
+  <ellipse cx="940" cy="848" rx="310" ry="30" fill="#000" opacity="0.85"/>
+  <rect x="702" y="252" width="528" height="588" rx="40" fill="#2c2419"/>
+  <rect x="676" y="243" width="528" height="588" rx="40" fill="url(#body1)" stroke="url(#rim1)" stroke-width="3"/>
+  <rect x="726" y="298" width="428" height="258" rx="20" fill="#080807" stroke="#c9a961" stroke-opacity="0.24" stroke-width="2"/>
+  <text x="762" y="362" fill="#c9a961" fill-opacity="0.6" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" font-weight="600">#!/usr/bin/env bash</text>
+  <text x="762" y="410" fill="#f2ede4" fill-opacity="0.45" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="21">set -euo pipefail</text>
+  <text x="762" y="458" fill="#f2ede4" fill-opacity="0.32" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20">find . -name '*.sh' |</text>
+  <text x="762" y="496" fill="#f2ede4" fill-opacity="0.32" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20">  xargs -0 shellcheck</text>
+  <rect x="762" y="518" width="60" height="6" rx="3" fill="#c9a961" opacity="0.72"/>
+  <g stroke-width="1.5">
+    <rect x="726" y="596" width="95" height="82" rx="14" fill="#6b1116" stroke="#ff9a9a" stroke-opacity="0.34"/>
+    <rect x="837" y="596" width="95" height="82" rx="14" fill="#1d1914" stroke="#d8b97c" stroke-opacity="0.22"/>
+    <rect x="948" y="596" width="95" height="82" rx="14" fill="#1d1914" stroke="#d8b97c" stroke-opacity="0.22"/>
+    <rect x="1059" y="596" width="95" height="82" rx="14" fill="#1d1914" stroke="#d8b97c" stroke-opacity="0.22"/>
+    <rect x="726" y="694" width="95" height="82" rx="14" fill="#1d1914" stroke="#d8b97c" stroke-opacity="0.22"/>
+    <rect x="837" y="694" width="95" height="82" rx="14" fill="#1d1914" stroke="#d8b97c" stroke-opacity="0.22"/>
+    <rect x="948" y="694" width="95" height="82" rx="14" fill="#1d1914" stroke="#d8b97c" stroke-opacity="0.22"/>
+    <rect x="1059" y="694" width="95" height="82" rx="14" fill="#1d1914" stroke="#d8b97c" stroke-opacity="0.22"/>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="bg3" cx="49%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#dfd3be"/>
+      <stop offset="40%" stop-color="#c9b796"/>
+      <stop offset="76%" stop-color="#9c8868"/>
+      <stop offset="100%" stop-color="#6f5e46"/>
+    </radialGradient>
+    <linearGradient id="body3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf6ee"/>
+      <stop offset="42%" stop-color="#eee6d7"/>
+      <stop offset="100%" stop-color="#c5b79d"/>
+    </linearGradient>
+    <linearGradient id="keyRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d41c24"/>
+      <stop offset="100%" stop-color="#8f0e14"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg3)"/>
+  <ellipse cx="940" cy="848" rx="310" ry="30" fill="#2b2217" opacity="0.45"/>
+  <rect x="702" y="252" width="528" height="588" rx="40" fill="#8b795e"/>
+  <rect x="676" y="243" width="528" height="588" rx="40" fill="url(#body3)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="3"/>
+  <rect x="726" y="298" width="428" height="258" rx="20" fill="#121210" stroke="#7a684e" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="762" y="362" fill="#c9a961" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" font-weight="600">#!/usr/bin/env bash</text>
+  <text x="762" y="410" fill="#f5f2ea" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="21">set -euo pipefail</text>
+  <text x="762" y="458" fill="#d9d2c0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20">find . -name '*.sh' |</text>
+  <text x="762" y="496" fill="#d9d2c0" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20">  xargs -0 shellcheck</text>
+  <rect x="762" y="518" width="60" height="6" rx="3" fill="#c9a961"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="600" text-anchor="middle">
+    <rect x="726" y="596" width="95" height="82" rx="14" fill="url(#keyRed)"/>
+    <text x="773" y="644" fill="#f8f3ea">.sh</text>
+    <rect x="837" y="596" width="95" height="82" rx="14" fill="#f5efe3" stroke="#fff"/>
+    <text x="884" y="644" fill="#2a231a">grep</text>
+    <rect x="948" y="596" width="95" height="82" rx="14" fill="#f5efe3" stroke="#fff"/>
+    <text x="995" y="644" fill="#2a231a">awk</text>
+    <rect x="1059" y="596" width="95" height="82" rx="14" fill="#f5efe3" stroke="#fff"/>
+    <text x="1106" y="644" fill="#2a231a">sed</text>
+    <rect x="726" y="694" width="95" height="82" rx="14" fill="#f5efe3" stroke="#fff"/>
+    <text x="773" y="742" fill="#2a231a">chmod</text>
+    <rect x="837" y="694" width="95" height="82" rx="14" fill="#f5efe3" stroke="#fff"/>
+    <text x="884" y="742" fill="#2a231a">curl</text>
+    <rect x="948" y="694" width="95" height="82" rx="14" fill="#f5efe3" stroke="#fff"/>
+    <text x="995" y="742" fill="#2a231a">rsync</text>
+    <rect x="1059" y="694" width="95" height="82" rx="14" fill="#f5efe3" stroke="#fff"/>
+    <text x="1106" y="742" fill="#2a231a">sudo</text>
+  </g>
+</svg>

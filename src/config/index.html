@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="vi" data-base="" data-brand="rustfolio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rustfolio · Toàn tập 150 lệnh &amp; cú pháp Rust (Kèm đối chiếu C++)</title>
+  <meta name="description" content="Rustfolio tổng hợp đầy đủ 150 lệnh, cú pháp, kiểu dữ liệu, Ownership, Trait, Collections, Async, Macro, rustc và Cargo trong Rust kèm đối chiếu C++17/20/23 chi tiết và dễ hiểu.">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/signature.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/v5.css">
+  <link rel="stylesheet" href="assets/css/phones.css">
+  <link rel="stylesheet" href="assets/css/archive.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- Inline SVG Symbol Sprite Sheet -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-9.5-9.2C1.2 8.1 3.2 4.5 6.8 4.5c2 0 3.6 1 5.2 2.8 1.6-1.8 3.2-2.8 5.2-2.8 3.6 0 5.6 3.6 4.3 6.8-2 4.5-9.5 9.2-9.5 9.2z"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+      <symbol id="i-torque" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+      <symbol id="i-stopwatch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6M12 3v2"/></symbol>
+      <symbol id="i-speed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14 16.5 9.5M4.5 17a9 9 0 1 1 15 0"/><circle cx="12" cy="14" r="1.5"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 9.8V3.5M14.2 12h6.3M12 14.2v6.3M9.8 12H3.5"/></symbol>
+      <symbol id="i-engine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 7V4M16 7V4M8 20v-3M16 20v-3M9 12h6"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+      <symbol id="i-weight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9h11l1.8 10.2a1.5 1.5 0 0 1-1.5 1.8H6.2a1.5 1.5 0 0 1-1.5-1.8L6.5 9z"/><path d="M9 9a3 3 0 0 1 6 0"/></symbol>
+      <symbol id="i-seal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="m9.2 12.2 2 2 3.8-4.2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-cards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 14h6M9 17h4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <!-- Bespoke Rust precision gear silhouette -->
+      <symbol id="i-item" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2.1"/><path d="M12 2.8v2.7M12 18.5v2.7M2.8 12h2.7M18.5 12h2.7M5.5 5.5l2 2M16.5 16.5l2 2M18.5 5.5l-2 2M7.5 16.5l-2 2"/></symbol>
+      <symbol id="i-stats" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1.2"/><rect x="10" y="5" width="4" height="15" rx="1.2"/><rect x="16" y="9" width="4" height="11" rx="1.2"/></symbol>
+      <symbol id="i-medal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7 4.5-2.2 4.5 2.2-1.5-7"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5zM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5z"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2.8 2.8 0 0 0 3.8 3.8M6.5 6.8C4 8.4 2 12 2 12s3.8 6.5 10 6.5c2 0 3.8-.5 5.3-1.4M9.9 5.6A11.3 11.3 0 0 1 12 5.5c6.2 0 10 6.5 10 6.5a18 18 0 0 1-2.5 3.3"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+      <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#archive">Nhảy thẳng tới kho 150 lệnh Rust</a>
+
+  <!-- FIXED HEADER -->
+  <header id="nav" class="site-header">
+    <a class="wordmark" href="#contenu" aria-label="Rustfolio, trang chủ">
+      <img src="favicon.svg" width="26" height="26" alt="Rustfolio">
+      RUSTFOLIO
+    </a>
+    <nav id="main-nav" class="site-nav" aria-label="Điều hướng chính">
+      <a href="#archive"><span class="nav-num">01</span>Kho 150 lệnh</a>
+      <a href="#garage"><span class="nav-num">02</span>Trình diễn</a>
+      <a href="#stories"><span class="nav-num">03</span>Lịch sử Rust</a>
+      <a href="#specbattle"><span class="nav-num">04</span>Spec Battle</a>
+      <a href="#premium"><span class="nav-num">05</span>Lộ trình</a>
+      <a href="#faq"><span class="nav-num">06</span>Hỏi đáp</a>
+      <a class="nav-lang" href="#telecharger" data-download-pack>Tải .md</a>
+      <div class="nav-foot">
+        <button class="appstore-badge" type="button" data-download-pack aria-label="Tải Rust Cheatsheet offline">
+          <img src="assets/img/apple/badge-download-rs.svg" width="205" height="54" alt="Tải Rust Cheatsheet .md">
+        </button>
+        <span class="nav-meta">Rust 2021 / 2024 · Đối chiếu C++ · Tiếng Việt</span>
+      </div>
+    </nav>
+    <a class="header-cta" href="#archive">Tra cứu<span class="cta-long"> 150 lệnh</span> <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu điều hướng">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenu">
+
+    <!-- SECTION 0: 720VH WEBGL2 SCROLL-CHOREOGRAPHED HERO -->
+    <section id="experience" class="sig" data-sig data-chapter="0" aria-label="Toàn bộ lệnh và cú pháp Rust, chi tiết và dễ hiểu.">
+      <div class="sig-stage" data-sig-stage>
+        <img class="sig-poster" src="assets/seq/plate-01.svg" data-lit="assets/seq/plate-03.svg" width="1920" height="1080" alt="Khối biểu tượng Rust Core trong ánh sáng studio">
+        <canvas class="sig-canvas" aria-hidden="true"></canvas>
+        <div class="sig-chrome-shade" aria-hidden="true"></div>
+
+        <div class="sig-copy">
+          <div class="sig-intro" data-show="-1,0,0.015,0.065" data-rise="18" data-blur="6">
+            <p class="sig-eyebrow"><span class="eb-long">RUSTFOLIO · </span>BÁCH KHOA LỆNH <span class="eb-long">VÀ CÚ PHÁP </span>NGÔN NGỮ RUST</p>
+            <p class="sig-title">Mọi câu lệnh Rust xứng đáng <em>dễ hiểu ngay từ lần đọc đầu.</em></p>
+          </div>
+
+          <div class="sig-cue" data-show="-1,0,0.008,0.032" aria-hidden="true">
+            <span>CUỘN XUỐNG</span>
+            <i></i>
+          </div>
+
+          <p class="sig-caption" data-show="0.21,0.25,0.295,0.33" data-rise="10">
+            <b>Rust Core &amp; Borrow Checker</b>
+            EDITION 2024 · KHÔNG GARBAGE COLLECTOR · ĐỐI CHIẾU C++17/20/23
+          </p>
+
+          <div class="sig-collection" data-show="0.49,0.56,0.70,0.77" data-rise="18" data-blur="7">
+            <p class="sig-eyebrow">TỪ LET, MATCH, OWNERSHIP ĐẾN ASYNC, UNSAFE &amp; CARGO</p>
+            <p class="sig-title"><span class="sig-line">Trọn bộ 150 lệnh,</span><span class="sig-line"><em>trong một kho tra cứu.</em></span></p>
+          </div>
+
+          <div class="sig-final">
+            <div class="sig-final-inner" data-show="0.88,0.955" data-rise="22" data-blur="6">
+              <p class="sig-eyebrow">ĐÂY LÀ RUSTFOLIO</p>
+              <h1 class="sig-title">Toàn tập lệnh Rust, <em>chi tiết &amp; dễ hiểu.</em></h1>
+              <p class="sig-lead">Tổng hợp trọn vẹn 13 chương trong tài liệu <code>rust.md</code> kèm đối chiếu C++17/20/23, ví dụ chạy được ngay và 6 mẫu chương trình <code>.rs</code> chuẩn thực chiến.</p>
+              <div class="sig-status">
+                <a class="button button-gold" href="#archive">Mở kho 150 lệnh Rust <span aria-hidden="true">↓</span></a>
+                <span class="sig-meta">Rust 1.85+ · rustc · Cargo · Đối chiếu C++</span>
+              </div>
+            </div>
+          </div>
+
+          <img class="sig-static-phone" src="assets/seq/en/garage-home.svg" width="990" height="2151" alt="Giao diện kho lệnh Rustfolio" loading="lazy">
+        </div>
+
+        <nav class="sig-chapters" aria-label="Các chương phần mở đầu">
+          <a href="#experience" data-sig-jump="0.01" aria-current="step"><span>01</span>QUYỀN SỞ HỮU</a>
+          <a href="#experience" data-sig-jump="0.58"><span>02</span>KHO LỆNH</a>
+          <a href="#experience" data-sig-jump="0.97"><span>03</span>RUSTFOLIO</a>
+        </nav>
+        <a class="sig-skip" href="#archive">NHẢY TỚI KHO LỆNH<span class="skip-long"> NGAY</span> ↘</a>
+      </div>
+    </section>
+
+    <!-- SECTION 1: MANIFESTO -->
+    <section id="manifeste" class="manifesto chapter" aria-label="Học Rust có hệ thống, không còn rối Borrow Checker.">
+      <div class="section-meta">
+        <span>VÌ SAO CÓ RUSTFOLIO</span>
+        <span>NGHỆ THUẬT LẬP TRÌNH HỆ THỐNG BẰNG RUST.</span>
+      </div>
+      <div class="manifesto-grid">
+        <div>
+          <p class="eyebrow reveal">TRIẾT LÝ BIÊN SOẠN</p>
+          <h2 class="display reveal">Cú pháp rời rạc, <em>nay nằm gọn một nơi.</em></h2>
+          <p class="lead reveal">Từ khóa mượn <code>&amp;mut</code>, vòng đời <code>'a</code>, toán tử lan truyền lỗi <code>?</code>, <code>Arc&lt;Mutex&lt;T&gt;&gt;</code> cho tới hàng loạt lệnh <code>cargo</code> và <code>rustc</code> thường bị rải rác ở hàng chục trang tài liệu tiếng Anh. Rustfolio gom trọn 100% nội dung <code>rust.md</code> kèm mở rộng thư viện chuẩn, giải thích ngắn gọn bằng tiếng Việt và đặt ngay bên cạnh tương đương C++ để bạn hiểu bản chất chỉ trong vài giây.</p>
+        </div>
+        <ul class="figures" data-figures>
+          <li class="figure" style="--fi:0">
+            <span class="figure-num" data-count="150" data-total-cmds>150</span>
+            <p class="figure-label">lệnh, cú pháp &amp; kiểu Rust chuẩn<small>Bao phủ 13 chương đầy đủ từ cơ bản đến FFI, kèm bảng cờ &amp; ví dụ</small></p>
+          </li>
+          <li class="figure" style="--fi:1">
+            <span class="figure-num" data-count="13">13</span>
+            <p class="figure-label">nhóm chủ đề đối chiếu C++17/20/23<small>Ánh xạ trực tiếp sang <code>std::unique_ptr</code>, <code>std::variant</code>, <code>std::expected</code>…</small></p>
+          </li>
+          <li class="figure" style="--fi:2">
+            <span class="figure-num">0</span>
+            <p class="figure-label">Garbage Collector hay Data Race<small>An toàn bộ nhớ kiểm chứng lúc biên dịch với tốc độ ngang C/C++</small></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMPLETE INTERACTIVE 150-COMMAND RUST ENCYCLOPEDIA -->
+    <section id="archive" class="chapter" data-archive aria-label="Bách khoa toàn thư 150 lệnh và cú pháp Rust">
+      <div class="section-meta">
+        <span>01 / KHO TRA CỨU TOÀN TẬP</span>
+        <span>TÌM KIẾM KHÔNG DẤU · ĐỐI CHIẾU C++ · COPY 1 CHẠM.</span>
+      </div>
+      <div class="archive-head">
+        <div>
+          <p class="eyebrow reveal">BÁCH KHOA TOÀN THƯ RUST</p>
+          <h2 class="display reveal">Toàn bộ lệnh Rust, <em>chi tiết &amp; dễ hiểu.</em></h2>
+        </div>
+        <p class="lead reveal">Bấm vào bất kỳ thẻ nào để mở bảng giải thích sâu: bản chất bộ nhớ, đối chiếu tương đương trên C++, bảng cờ/phương thức quan trọng, ví dụ code có tô màu cú pháp và mẹo tránh lỗi Borrow Checker. Nhấn phím <code>/</code> để tìm ngay.</p>
+      </div>
+
+      <div class="archive-toolbar">
+        <div class="archive-top-bar">
+          <div class="archive-search-wrap" data-glint>
+            <svg class="archive-search-ic" aria-hidden="true"><use href="#i-search"/></svg>
+            <input class="archive-search" type="search" data-archive-search placeholder="Tìm lệnh Rust, tiếng Việt không dấu hoặc tên C++ (vd: match, borrow, std::vector, cargo clippy, async)..." autocomplete="off" spellcheck="false" aria-label="Tìm kiếm lệnh Rust">
+            <button class="archive-search-clear" type="button" data-archive-clear aria-label="Xóa từ khóa">×</button>
+            <span class="archive-kbd" aria-hidden="true">/</span>
+          </div>
+
+          <div class="archive-mode-tabs" role="group" aria-label="Chế độ xem kho lệnh">
+            <button class="archive-mode-btn" type="button" data-archive-mode="commands" aria-pressed="true">Kho 150 lệnh Rust</button>
+            <button class="archive-mode-btn" type="button" data-archive-mode="templates" aria-pressed="false">6 Mẫu code .rs chuẩn</button>
+          </div>
+        </div>
+
+        <div data-cmd-controls>
+          <div class="archive-cats" data-archive-cats role="group" aria-label="Lọc theo 13 nhóm lệnh"></div>
+
+          <div class="archive-subbar">
+            <div class="archive-levels" role="group" aria-label="Lọc theo mức độ">
+              <button class="lvl-pill" type="button" data-lvl="all" aria-pressed="true">Mọi mức độ</button>
+              <button class="lvl-pill" type="button" data-lvl="core" aria-pressed="false">Cơ bản</button>
+              <button class="lvl-pill" type="button" data-lvl="mid" aria-pressed="false">Trung cấp</button>
+              <button class="lvl-pill" type="button" data-lvl="adv" aria-pressed="false">Nâng cao</button>
+              <button class="lvl-pill" type="button" data-lvl="danger" aria-pressed="false">⚠ Lệnh cần cẩn trọng</button>
+              <button class="lvl-pill" type="button" data-cpp-toggle aria-pressed="true">C++ Đối chiếu</button>
+            </div>
+            <div class="archive-stat-line" data-archive-stat>Đang tải kho lệnh Rust...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Command Cards Grid (Hydrated by archive.js) -->
+      <div class="cmd-grid" data-cmd-grid></div>
+
+      <div class="archive-more-wrap" data-archive-more-wrap hidden>
+        <button class="button button-gold" type="button" data-archive-more>Xem toàn bộ 150 lệnh Rust ↓</button>
+      </div>
+
+      <!-- 6 Complete Idiomatic .rs Blueprints -->
+      <div class="templates-grid" data-tpl-grid hidden></div>
+    </section>
+
+    <!-- SECTION 3: THE COLLECTION — 3-COL LIVE DEMO + STICKY 3-STEP PHONE TOUR -->
+    <section id="garage" class="collection chapter" aria-label="Chọn một trụ cột Rust, Rustfolio bày ra toàn bộ hồ sơ.">
+      <div class="section-meta">
+        <span>02 / TRÌNH DIỄN HỒ SƠ KỸ THUẬT</span>
+        <span>TÌM KIẾM, THẺ LỆNH, PHIẾU THÔNG SỐ.</span>
+      </div>
+      <div class="tour-intro">
+        <p class="eyebrow reveal">TRẢI NGHIỆM TRA CỨU</p>
+        <h2 class="display reveal">Gõ một trụ cột Rust, <em>mọi thông số hiện ngay.</em></h2>
+        <p class="lead reveal">15 khái niệm &amp; công cụ trụ cột của Rust được biên mục như bộ sưu tập kỹ thuật cao cấp: chi phí runtime (ns), kích thước khung stack, cơ chế kiểm tra và số tổ hợp phương thức chuẩn. Bấm thử từng dòng bên trái để đổi thẻ xem trực tiếp.</p>
+      </div>
+
+      <!-- 3-Column Auto-Playing & Clickable Live Demo -->
+      <div class="demo" data-demo>
+        <div class="demo-col">
+          <p class="demo-step"><i>01</i> TÌM LỆNH</p>
+          <div class="demo-sheet" data-glint>
+            <span class="demo-grabber" aria-hidden="true"></span>
+            <p class="demo-sub">Bước 1 trên 3</p>
+            <p class="demo-q">Bạn đang tra cứu trụ cột nào?</p>
+            <p class="demo-hint">Bấm thử bất kỳ dòng nào bên dưới để đổi thẻ trực tiếp.</p>
+            <div class="demo-field">
+              <svg class="demo-glass" aria-hidden="true"><use href="#i-search"/></svg>
+              <span class="demo-input" data-placeholder="vd: cargo, match, Iterator, Ownership…">cargo</span>
+            </div>
+            <ul class="demo-list" aria-live="polite">
+              <li class="row is-selected" data-demo-pick="item-09-yellow"><span class="row-thumb">cargo</span><span class="row-text"><span class="row-brand">Crate Engine</span><span class="row-model">cargo</span><span class="row-meta">2014–2026 · Cargo.toml · 96 /100</span></span><svg class="flag" aria-hidden="true"><use href="#i-item"/></svg></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="demo-col">
+          <p class="demo-step"><i>02</i> THẺ CHÂN DUNG</p>
+          <div class="demo-card" data-demo-card data-glint>
+            <div class="vcard" style="--paint:#d7a205">
+              <div class="vcard-photo"><img class="vcard-img" src="assets/img/items/item-09-yellow.svg" width="840" height="600" alt="Crate Engine cargo"></div>
+              <div class="vcard-blur" aria-hidden="true"></div>
+              <div class="vcard-shade" aria-hidden="true"></div>
+              <div class="vcard-top" aria-hidden="true">
+                <span class="vcard-flag"><svg class="flag"><use href="#i-item"/></svg></span>
+                <span class="vcard-heart"><svg><use href="#i-heart"/></svg></span>
+              </div>
+              <div class="vcard-info">
+                <p class="vcard-brand">CRATE ENGINE</p>
+                <p class="vcard-model">cargo</p>
+                <div class="vcard-row">
+                  <p class="vcard-meta">2014 · 96 /100</p>
+                  <span class="vcard-dream">Rust 2024</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-col demo-col--fiche">
+          <p class="demo-step"><i>03</i> HỒ SƠ KỸ THUẬT</p>
+          <div class="demo-fiche" data-demo-fiche>
+            <div class="idcard" data-glint>
+              <div class="idcard-top">
+                <div class="idcard-id">
+                  <p class="idcard-brand" style="color:#E8B838">CRATE ENGINE</p>
+                  <p class="idcard-model">cargo</p>
+                  <p class="idcard-meta">2014 <i>·</i> Quản lý dự án</p>
+                </div>
+                <div class="idcard-actions" aria-hidden="true">
+                  <span class="gbtn"><svg><use href="#i-heart"/></svg></span>
+                  <span class="gbtn"><svg><use href="#i-share"/></svg></span>
+                </div>
+              </div>
+              <ul class="idcard-tags">
+                <li style="--i:0">Chuẩn Rust</li><li style="--i:1">Cargo.toml</li><li style="--i:2">crates.io</li>
+              </ul>
+            </div>
+            <p class="micro">Thông số kỹ thuật</p>
+            <ul class="specs">
+              <li class="spec" style="--i:0"><svg class="spec-ic"><use href="#i-bolt"/></svg><p class="spec-v"><b>96</b><small>/100</small></p><p class="spec-l">An toàn</p></li>
+              <li class="spec" style="--i:1"><svg class="spec-ic"><use href="#i-torque"/></svg><p class="spec-v"><b>94</b><small>/100</small></p><p class="spec-l">Hiệu năng</p></li>
+              <li class="spec" style="--i:2"><svg class="spec-ic"><use href="#i-stopwatch"/></svg><p class="spec-v"><b>1.2</b><small>ns</small></p><p class="spec-l">Chi phí RT</p></li>
+              <li class="spec" style="--i:3"><svg class="spec-ic"><use href="#i-speed"/></svg><p class="spec-v"><b>98</b><small>/100</small></p><p class="spec-l">Độ cô đọng</p></li>
+              <li class="spec" style="--i:4"><svg class="spec-ic"><use href="#i-gauge"/></svg><p class="spec-v"><b>42</b><small>hàm</small></p><p class="spec-l">Tổ hợp chuẩn</p></li>
+              <li class="spec" style="--i:5"><svg class="spec-ic"><use href="#i-engine"/></svg><p class="spec-v"><b>Cargo.toml</b></p><p class="spec-l">Mô hình</p></li>
+              <li class="spec" style="--i:6"><svg class="spec-ic"><use href="#i-gear"/></svg><p class="spec-v"><b>Workspace</b></p><p class="spec-l">Kiểm tra</p></li>
+              <li class="spec" style="--i:7"><svg class="spec-ic"><use href="#i-weight"/></svg><p class="spec-v"><b>32</b><small>B</small></p><p class="spec-l">Khung Stack</p></li>
+              <li class="spec" style="--i:8"><svg class="spec-ic"><use href="#i-seal"/></svg><p class="spec-v"><b>1</b><small>dòng</small></p><p class="spec-l">Cú pháp gọn</p></li>
+              <li class="spec" style="--i:9"><svg class="spec-ic"><use href="#i-globe"/></svg><p class="spec-v"><svg class="flag"><use href="#i-item"/></svg></p><p class="spec-l">Rust Toolchain · Build/Test/Fmt</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky 3-Step Phone Tour -->
+      <div class="tour" data-tour>
+        <div class="tour-stage">
+          <div class="tour-media">
+            <div class="tour-glow" aria-hidden="true"></div>
+            <div class="phone phone--tour">
+              <div class="screens">
+
+                <!-- Tour Screen 1: Kho lệnh -->
+                <div class="screen is-current">
+                  <div class="ios">
+                    <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/><rect x="21.8" y="3.8" width="1.8" height="4.4" rx=".8"/></svg></div></div>
+                    <div class="ios-tools"><span class="ios-pill ios-pill--ic"><svg><use href="#i-filter"/></svg></span><span class="ios-pill"><svg><use href="#i-eye"/></svg><svg><use href="#i-gear"/></svg></span></div>
+                    <div class="ios-body">
+                      <p class="ios-hello">Rust Core</p>
+                      <div><p class="ios-kicker">KHO LỆNH RUST</p><p class="ios-val">150 lệnh</p></div>
+                      <div class="ios-statbar"><span>13 nhóm</span><i>·</i><span>C++ Map</span><i>·</i><span>Edition 2024</span></div>
+                      <div class="ios-actions"><span class="ios-pill ios-pill--ic"><svg><use href="#i-grid"/></svg></span><span class="ios-pill">⚑ Spec Battle</span></div>
+                      <div class="ios-card">
+                        <img src="assets/img/items/item-01-ivory.svg" alt="Rust Ownership flagship" loading="lazy">
+                        <div class="ios-card-scrim"></div>
+                        <div class="ios-card-top"><span class="ios-badge"><svg><use href="#i-item"/></svg></span><span class="ios-badge"><svg><use href="#i-heart"/></svg></span></div>
+                        <div class="ios-card-info">
+                          <span class="ios-card-brand">RUST FOUNDATION</span>
+                          <span class="ios-card-name">Ownership</span>
+                          <div class="ios-card-foot"><span>Zero-Cost · RAII</span><span class="ios-card-price">NO GC</span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="ios-fab">+</span>
+                    <div class="ios-tabbar">
+                      <span class="ios-tab is-active"><svg><use href="#i-item"/></svg>Kho lệnh</span>
+                      <span class="ios-tab"><svg><use href="#i-stats"/></svg>Thống kê</span>
+                      <span class="ios-tab"><svg><use href="#i-medal"/></svg>Huy hiệu</span>
+                      <span class="ios-tab"><svg><use href="#i-book"/></svg>Stories</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tour Screen 2: Phiếu cú pháp -->
+                <div class="screen">
+                  <div class="ios">
+                    <div class="ios-hero-img">
+                      <img src="assets/img/items/item-09-yellow.svg" alt="cargo toolchain" loading="lazy">
+                      <div class="ios-status" style="position:absolute;inset:0 0 auto"><span style="text-shadow:0 1px 6px #000">9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
+                    </div>
+                    <div class="ios-sheet-card">
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                        <div>
+                          <div style="font:600 2.6cqw/1.2 var(--sans);letter-spacing:.18em;color:#E8B838">CRATE ENGINE</div>
+                          <div style="font:700 6.8cqw/1.06 var(--mono);margin-top:1cqw">cargo</div>
+                          <div style="font:400 2.7cqw/1.3 var(--mono);color:rgba(245,242,234,.62);margin-top:1.4cqw">cargo check · test · clippy</div>
+                        </div>
+                        <div style="display:flex;gap:1.8cqw"><span class="ios-pill ios-pill--ic"><svg><use href="#i-heart"/></svg></span><span class="ios-pill ios-pill--ic"><svg><use href="#i-share"/></svg></span></div>
+                      </div>
+                      <div class="ios-sheet-tags"><span>--release</span><span>clippy</span><span>fmt</span><span>doc</span></div>
+                    </div>
+                    <div style="margin:3.4cqw 5.4cqw 0;font:600 2.2cqw/1 var(--sans);letter-spacing:.18em;color:rgba(245,242,234,.48)">THÔNG SỐ CHÍNH</div>
+                    <div class="ios-spec-grid">
+                      <div class="ios-spec-tile"><b>96<small>/100</small></b><span>An toàn</span></div>
+                      <div class="ios-spec-tile"><b>42<small>lệnh</small></b><span>Tổ hợp CLI</span></div>
+                      <div class="ios-spec-tile"><b>1<small>dòng</small></b><span>Build/Test</span></div>
+                    </div>
+                    <div class="ios-tabbar">
+                      <span class="ios-tab is-active"><svg><use href="#i-item"/></svg>Kho lệnh</span>
+                      <span class="ios-tab"><svg><use href="#i-stats"/></svg>Thống kê</span>
+                      <span class="ios-tab"><svg><use href="#i-medal"/></svg>Huy hiệu</span>
+                      <span class="ios-tab"><svg><use href="#i-book"/></svg>Stories</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tour Screen 3: Thẻ Rustacean -->
+                <div class="screen">
+                  <div class="ios" style="background:radial-gradient(110% 34% at 50% 28%, rgba(18,64,196,.25), transparent 72%), #0b0c10">
+                    <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
+                    <div class="ios-body" style="gap:2.8cqw">
+                      <div style="display:flex;justify-content:space-between;align-items:center">
+                        <div><p class="ios-h2" style="margin:0">Tổng kết</p><p class="ios-sub" style="margin:.4cqw 0 0">150 lệnh · 13 nhóm</p></div>
+                        <span class="ios-pill"><svg><use href="#i-eye"/></svg><svg><use href="#i-gear"/></svg></span>
+                      </div>
+                      <div class="ios-seg"><span>Thống kê</span><span class="is-on">Thẻ Rustacean</span></div>
+                      <div class="ios-mycard">
+                        <div class="ios-mycard-img">
+                          <img src="assets/img/items/item-07-blue.svg" alt="async/.await future core" loading="lazy">
+                          <div class="ios-mycard-head"><img src="favicon.svg" alt="">RUSTFOLIO</div>
+                        </div>
+                        <div class="ios-mycard-meta">
+                          <div class="ios-mycard-eyebrow">150 LỆNH · 13 NHÓM · ĐỐI CHIẾU C++</div>
+                          <div class="ios-mycard-title">Rust Systems Kit</div>
+                          <div class="ios-mycard-nums">
+                            <div><b>2024</b><span>EDITION</span></div>
+                            <div><b>LLVM</b><span>BACKEND</span></div>
+                            <div><b>0 GC</b><span>RUNTIME</span></div>
+                          </div>
+                          <div class="ios-mycard-foot"><span>@rustfolio.rs</span><span>30 · 12 · 26</span></div>
+                        </div>
+                      </div>
+                      <span class="ios-btn-gold">↓ Tải Cheatsheet .md</span>
+                      <span class="ios-btn-dark">✦ So sánh trong Spec Battle</span>
+                    </div>
+                    <div class="ios-tabbar">
+                      <span class="ios-tab"><svg><use href="#i-item"/></svg>Kho lệnh</span>
+                      <span class="ios-tab is-active"><svg><use href="#i-stats"/></svg>Thống kê</span>
+                      <span class="ios-tab"><svg><use href="#i-medal"/></svg>Huy hiệu</span>
+                      <span class="ios-tab"><svg><use href="#i-book"/></svg>Stories</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <p class="caption">GIAO DIỆN TRỰC QUAN RUSTFOLIO · RUST EDITION 2024</p>
+          </div>
+
+          <div class="tour-panel">
+            <div class="tour-steps" role="tablist" aria-label="Ba màn hình giới thiệu">
+              <span class="tour-thumb" aria-hidden="true"></span>
+              <button type="button" data-step="0" aria-current="step">Kho lệnh</button>
+              <button type="button" data-step="1">Phiếu cú pháp</button>
+              <button type="button" data-step="2">Thẻ Rustacean</button>
+            </div>
+            <div class="tour-count" aria-hidden="true">
+              <span class="tour-count-now"><i>01</i></span>
+              <span class="tour-count-sep"></span>
+              <span>03</span>
+            </div>
+            <div class="tour-texts" aria-live="polite">
+              <div class="tour-text is-current">
+                <h3>Mọi câu lệnh Rust trong tầm mắt.</h3>
+                <p>150 mục tra cứu được chia đúng theo 13 chương chuẩn từ <code>let</code>, Ownership, Trait, Collections, Async đến <code>rustc</code> &amp; <code>cargo</code> — kèm nút bật/tắt so sánh C++17/20/23 ngay trên từng thẻ.</p>
+              </div>
+              <div class="tour-text">
+                <h3>Dễ hiểu hơn, thực chiến hơn.</h3>
+                <p>Thay vì lội hàng nghìn trang docs tiếng Anh, mỗi thẻ lệnh đi thẳng vào trọng tâm: cơ chế bộ nhớ phía sau, các phương thức/cờ hay dùng nhất, ví dụ code hoàn chỉnh và lỗi biên dịch cần tránh.</p>
+              </div>
+              <div class="tour-text">
+                <h3>Sẵn sàng mang theo offline.</h3>
+                <p>Copy ngay 6 mẫu tệp <code>.rs</code> chạy thẳng bằng <code>rustc</code> hoặc xuất trọn bộ bảng tra cứu 150 lệnh Rust kèm đối chiếu C++ thành tệp Markdown <code>rustfolio-cheatsheet.md</code>.</p>
+              </div>
+            </div>
+            <a class="text-link" href="#archive">Mở ngay kho 150 lệnh <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WORKFLOW & CARGO TOOLING (3-PHONE ROW) -->
+    <section id="echeances" class="owners chapter" aria-label="Quy trình Cargo, kiểm thử và nhật ký biên dịch">
+      <div class="section-meta">
+        <span>03 / QUY TRÌNH CARGO &amp; CHẤT LƯỢNG MÃ</span>
+        <span>CHECK, CLIPPY, TEST &amp; DOCS.</span>
+      </div>
+      <p class="eyebrow reveal">CHUẨN PHÁT TRIỂN RUST</p>
+      <h2 class="display reveal">Biên dịch chặt chẽ, <em>triển khai không âu lo.</em></h2>
+      <p class="lead reveal">Không phải ghép CMake, vcpkg, clang-format, clang-tidy và GoogleTest rời rạc — hệ sinh thái Cargo gom trọn quy trình phát triển vào những lệnh ngắn gọn nhất quán.</p>
+
+      <div class="owners-pin" data-owners-pin>
+        <div class="owners-stage">
+          <div class="owners-steps" data-owners-steps role="tablist" aria-label="Ba công cụ Cargo">
+            <span class="owners-thumb" aria-hidden="true"></span>
+            <button type="button" aria-current="step">Cargo Check</button>
+            <button type="button">Cấu trúc Crate</button>
+            <button type="button">Nhật ký Build</button>
+          </div>
+
+          <div class="owners-row">
+            <!-- Phone 1: Cargo Pipeline Timeline -->
+            <div class="owner-item is-current">
+              <div class="phone">
+                <div class="live-screen" data-live>
+                  <div class="ios">
+                    <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
+                    <div class="ios-body">
+                      <div><p class="ios-h2">Pipeline CI</p><p class="ios-sub">4 bước kiểm soát chất lượng</p></div>
+                      <div class="ios-timeline">
+                        <div class="ios-tl-track">
+                          <div class="ios-tl-fill"></div>
+                          <span class="ios-tl-dot" style="left:12%;--d:.25s"></span>
+                          <span class="ios-tl-dot" style="left:42%;--d:.45s"></span>
+                          <span class="ios-tl-dot" style="left:72%;--d:.65s"></span>
+                          <span class="ios-tl-dot" style="left:92%;--d:.85s"></span>
+                        </div>
+                        <div class="ios-tl-months"><span>FMT</span><span>CHECK</span><span>CLIPPY</span><span>TEST</span></div>
+                      </div>
+                      <div class="ios-due-card">
+                        <div class="ios-due-top">
+                          <div><div class="ios-due-title">cargo check</div><div class="ios-due-date">Kiểm tra kiểu &amp; Borrow Checker</div></div>
+                          <div class="ios-due-num"><b>0.3</b><small>giây</small></div>
+                        </div>
+                        <div class="ios-bar-track"><div class="ios-bar-fill" style="width:94%;--d:.25s"></div></div>
+                        <div class="ios-due-foot"><span>0 errors</span><span class="ios-done-pill">Đạt</span></div>
+                      </div>
+                      <div class="ios-due-card">
+                        <div class="ios-due-top">
+                          <div><div class="ios-due-title">cargo clippy</div><div class="ios-due-date">700+ lint chuẩn idiomatic</div></div>
+                          <div class="ios-due-num is-cool"><b>-D</b><small>warn</small></div>
+                        </div>
+                        <div class="ios-bar-track"><div class="ios-bar-fill" style="width:82%;--d:.42s"></div></div>
+                        <div class="ios-due-foot"><span>0 warnings</span><span>Sạch sẽ</span></div>
+                      </div>
+                      <div class="ios-due-card">
+                        <div class="ios-due-top">
+                          <div><div class="ios-due-title">cargo test</div><div class="ios-due-date">Unit + Integration + Doc Tests</div></div>
+                          <div class="ios-due-num"><b>42</b><small>pass</small></div>
+                        </div>
+                        <div class="ios-bar-track"><div class="ios-bar-fill" style="width:100%;--d:.58s"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span>01 · CHẤT LƯỢNG TỰ ĐỘNG</span>
+              <h3>Check, Clippy &amp; Test</h3>
+              <p>Chỉ cần bộ ba <code>cargo fmt</code>, <code>cargo clippy -- -D warnings</code> và <code>cargo test</code> để giữ mã nguồn luôn sạch và không bug tiềm ẩn.</p>
+            </div>
+
+            <!-- Phone 2: Crate Structure Scanner -->
+            <div class="owner-item">
+              <div class="phone">
+                <div class="live-screen" data-live>
+                  <div class="ios">
+                    <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
+                    <div class="ios-body">
+                      <div><p class="ios-h2">Cấu trúc Crate</p><p class="ios-sub">Tạo tự động bởi cargo new</p></div>
+                      <div class="ios-docs-grid">
+                        <div class="ios-doc-item">
+                          <div class="ios-doc-thumb"><div class="ios-doc-page" style="--d:.15s;--c:#c9a961"><span class="ios-doc-hdr"></span><span class="ios-doc-ln"></span><span class="ios-doc-ln" style="width:82%"></span><span class="ios-doc-ln" style="width:65%"></span></div><span class="ios-doc-laser" style="--d:.15s"></span></div>
+                          <span class="ios-doc-name">Cargo.toml</span><span class="ios-doc-sub">Manifest</span>
+                        </div>
+                        <div class="ios-doc-item">
+                          <div class="ios-doc-thumb"><div class="ios-doc-page ios-doc-page--dark" style="--d:.32s;--c:#44b371"><span class="ios-doc-hdr"></span><span class="ios-doc-ln"></span><span class="ios-doc-ln" style="width:75%"></span><span class="ios-doc-ln" style="width:90%"></span></div><span class="ios-doc-laser" style="--d:.32s"></span></div>
+                          <span class="ios-doc-name">main.rs</span><span class="ios-doc-sub">Entry</span>
+                        </div>
+                        <div class="ios-doc-item">
+                          <div class="ios-doc-thumb"><div class="ios-doc-page ios-doc-page--dark" style="--d:.49s;--c:#578cff"><span class="ios-doc-hdr"></span><span class="ios-doc-ln"></span><span class="ios-doc-ln" style="width:68%"></span><span class="ios-doc-ln" style="width:86%"></span></div><span class="ios-doc-laser" style="--d:.49s"></span></div>
+                          <span class="ios-doc-name">lib.rs</span><span class="ios-doc-sub">Module</span>
+                        </div>
+                        <div class="ios-doc-item">
+                          <div class="ios-doc-thumb"><div class="ios-doc-page" style="--d:.66s;--c:#e04850"><span class="ios-doc-hdr"></span><span class="ios-doc-ln"></span><span class="ios-doc-ln" style="width:78%"></span><span class="ios-doc-ln" style="width:60%"></span></div><span class="ios-doc-laser" style="--d:.66s"></span></div>
+                          <span class="ios-doc-name">Cargo.lock</span><span class="ios-doc-sub">Khóa ver</span>
+                        </div>
+                      </div>
+                      <div class="ios-due-card" style="margin-top:auto">
+                        <div class="ios-due-top">
+                          <div><div class="ios-due-title">cargo doc --open</div><div class="ios-due-date">Sinh web HTML tài liệu từ ///</div></div>
+                          <div class="ios-due-num"><b>HTML</b><small>offline</small></div>
+                        </div>
+                        <div class="ios-due-foot"><span>Không cần mạng</span><span class="ios-done-pill">rustdoc</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span>02 · KHÔNG FILE .H RỜI RẠC</span>
+              <h3>Cây Module thống nhất</h3>
+              <p>Không còn cặp file <code>.h/.cpp</code> hay lỗi include vòng — mọi phụ thuộc, phiên bản và tài liệu API được quản lý tập trung qua <code>Cargo.toml</code>.</p>
+            </div>
+
+            <!-- Phone 3: Auto-Scrolling Build Logbook -->
+            <div class="owner-item">
+              <div class="phone">
+                <div class="live-screen">
+                  <div class="ios">
+                    <div class="cs-screen" data-carnet>
+                      <div class="cs-veil"></div>
+                      <div class="cs-top-bar">
+                        <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
+                        <div style="padding:1cqw 4.8cqw"><p class="ios-h2" style="margin:0">Nhật ký Build</p><p class="ios-sub" style="margin:.4cqw 0 0">Biên dịch &amp; phát hành Cargo</p></div>
+                      </div>
+                      <div class="cs-bar"></div>
+                      <div class="cs-view">
+                        <div class="cs-strip">
+                          <span class="cs-year-pill">RELEASE · 2026</span>
+                          <div class="cs-entry cs-entry--photo">
+                            <img src="assets/img/lifestyle/logbook-1.svg" alt="cargo clippy pass" loading="lazy">
+                            <div class="cs-entry-ov"><span class="cs-entry-title">cargo clippy -- -D warnings</span><span class="ios-sub" style="color:rgba(245,242,234,.7)">0 cảnh báo · 0 lỗi unsafe</span></div>
+                          </div>
+                          <div class="cs-entry-grid">
+                            <div class="cs-entry-mini"><span class="cs-day">0.4<small>s</small></span><span class="cs-entry-title">cargo check thành công</span></div>
+                            <div class="cs-entry-mini"><span class="cs-day">42<small>ok</small></span><span class="cs-entry-title">cargo test vượt qua</span></div>
+                          </div>
+                          <div class="cs-entry cs-entry--photo">
+                            <img src="assets/img/lifestyle/logbook-2.svg" alt="cargo test release" loading="lazy">
+                            <div class="cs-entry-ov"><span class="cs-entry-title">cargo build --release</span><span class="ios-sub" style="color:rgba(245,242,234,.7)">LTO bật · tối ưu LLVM -O3</span></div>
+                          </div>
+                          <span class="cs-year-pill">TOOLCHAIN</span>
+                          <div class="cs-entry-grid">
+                            <div class="cs-entry-mini"><span class="cs-day">1.85<small>rs</small></span><span class="cs-entry-title">rustup update stable</span></div>
+                            <div class="cs-entry-mini"><span class="cs-day">0<small>B</small></span><span class="cs-entry-title">Zero-cost abstractions</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span>03 · NHẬT KÝ BIÊN DỊCH</span>
+              <h3>Phát hành tự tin hơn</h3>
+              <p>Khi trình biên dịch <code>rustc</code> đã gật đầu và <code>cargo test</code> báo xanh, phần lớn lỗi bộ nhớ &amp; đa luồng đã bị chặn đứng ngay trước khi chạy.</p>
+            </div>
+          </div>
+
+          <p class="caption owners-caption">QUY TRÌNH CHUẨN RUST · TỪ DÒNG CODE ĐẦU TIÊN TỚI BẢN PHÁT HÀNH --RELEASE</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 3D PAGE-TURNING COFFEE-TABLE STORYBOOK -->
+    <section id="stories" class="chapter" aria-label="Ba cột mốc lịch sử tạo nên ngôn ngữ Rust.">
+      <div class="section-meta">
+        <span>04 / BIÊN NIÊN SỬ RUST</span>
+        <span>BA CỘT MỐC LÀM THAY ĐỔI LẬP TRÌNH HỆ THỐNG.</span>
+      </div>
+      <div class="stories-head">
+        <div>
+          <p class="eyebrow reveal">LỊCH SỬ NGÔN NGỮ</p>
+          <h2 class="display reveal">Từ chiếc thang máy hỏng <em>đến nhân Linux.</em></h2>
+        </div>
+        <p class="reveal">Cuộn xuống hoặc nhấn vào từng thẻ chương để lật trang sách 3D và hiểu lý do vì sao Rust chọn thiết kế Ownership, Borrow Checker và không có Garbage Collector.</p>
+      </div>
+
+      <div class="sb" data-storybook>
+        <div class="sb-stage">
+          <div class="sb-book">
+            <div class="sb-cast sb-cast--l" aria-hidden="true"></div>
+            <div class="sb-cast sb-cast--r" aria-hidden="true"></div>
+            <div class="sb-leaf" aria-hidden="true">
+              <div class="sb-face sb-face--front"></div>
+              <div class="sb-face sb-face--back"></div>
+            </div>
+
+            <!-- Story 01 -->
+            <article class="sb-story">
+              <div class="sb-page sb-page--l is-shown">
+                <figure class="sb-photo"><img src="assets/img/stories/story-01.svg" width="1400" height="781" alt="Graydon Hoare 2006 và chiếc thang máy hỏng"></figure>
+                <div class="sb-open">
+                  <p class="sb-kicker"><span class="sb-n">01</span><span class="sb-car">GRAYDON HOARE · MOZILLA</span><span class="sb-years">2006 – 2010</span></p>
+                  <h3 class="sb-title">21 tầng cầu thang &amp; nấm rỉ sắt.</h3>
+                  <p class="sb-stand">Cách một lỗi bộ nhớ C++ trong chiếc thang máy chung cư đã khơi nguồn dự án cá nhân mang tên Rust.</p>
+                </div>
+                <p class="sb-folio"><span>RUSTFOLIO · CHƯƠNG I</span><span>01</span></p>
+              </div>
+              <div class="sb-page sb-page--r is-shown">
+                <p class="sb-run"><span>BIÊN NIÊN SỬ LẬP TRÌNH HỆ THỐNG</span><span>2006</span></p>
+                <div class="sb-text">
+                  <p class="sb-lede">Năm 2006 tại Vancouver, kỹ sư Graydon Hoare trở về căn hộ tầng 21 và phát hiện thang máy lại hỏng vì phần mềm nhúng bị treo. Leo suốt 21 tầng cầu thang, ông bực bội tự hỏi: vì sao con người vẫn phải viết phần mềm điều khiển hệ thống quan trọng bằng những ngôn ngữ dễ dính lỗi tràn bộ đệm và con trỏ treo đến vậy?</p>
+                  <p>Ông mở laptop và bắt đầu thiết kế một ngôn ngữ mới trong thời gian rảnh, đặt tên là <strong>Rust</strong> — lấy cảm hứng từ một họ nấm thực vật có khả năng sinh tồn cực bền bỉ (và cũng mang ý nghĩa “gần với phần cứng kim loại trần trụi”).</p>
+                  <p>Đến năm 2009, Mozilla chính thức tài trợ dự án nhằm xây dựng động cơ trình duyệt đa luồng an toàn Servo — mở đầu cho kỷ nguyên an toàn bộ nhớ không cần đánh đổi tốc độ.</p>
+                </div>
+                <div class="sb-end">
+                  <p>Xem toàn bộ nhóm Biến, Kiểu dữ liệu và Con trỏ an toàn trong kho tra cứu.</p>
+                  <a class="button button-gold" href="#archive">Mở kho lệnh <span aria-hidden="true">↑</span></a>
+                </div>
+                <p class="sb-folio"><span>CHƯƠNG I · KHỞI NGUỒN</span><span>02</span></p>
+              </div>
+            </article>
+
+            <!-- Story 02 -->
+            <article class="sb-story">
+              <div class="sb-page sb-page--l">
+                <figure class="sb-photo"><img src="assets/img/stories/story-02.svg" width="1400" height="781" alt="Rust 1.0 và Borrow Checker 2015"></figure>
+                <div class="sb-open">
+                  <p class="sb-kicker"><span class="sb-n">02</span><span class="sb-car">RUST 1.0 · BORROW CHECKER</span><span class="sb-years">15 · 05 · 2015</span></p>
+                  <h3 class="sb-title">An toàn bộ nhớ, không cần GC.</h3>
+                  <p class="sb-stand">Quyết định táo bạo loại bỏ Garbage Collector để đạt tốc độ ngang C/C++ bằng hệ thống Ownership lúc biên dịch.</p>
+                </div>
+                <p class="sb-folio"><span>RUSTFOLIO · CHƯƠNG II</span><span>03</span></p>
+              </div>
+              <div class="sb-page sb-page--r">
+                <p class="sb-run"><span>BIÊN NIÊN SỬ LẬP TRÌNH HỆ THỐNG</span><span>2015</span></p>
+                <div class="sb-text">
+                  <p class="sb-lede">Ban đầu Rust từng có Garbage Collector và green threads giống Go. Nhưng các kỹ sư lõi sớm nhận ra: muốn thay thế C/C++ ở trình duyệt, cơ sở dữ liệu hay hệ điều hành, Rust phải có chi phí runtime bằng 0.</p>
+                  <p>Họ tinh giản ngôn ngữ xoay quanh quy tắc duy nhất: <strong>Ownership &amp; Borrowing</strong> (nhiều tham chiếu đọc <code>&amp;T</code> HOẶC duy nhất một tham chiếu ghi <code>&amp;mut T</code>). Toàn bộ kiểm tra diễn ra ngay lúc biên dịch nên tệp nhị phân cuối cùng không mang theo bất kỳ trình dọn rác nào.</p>
+                  <p>Ngày 15/5/2015, Rust 1.0 ra mắt cùng cam kết “ổn định không phá vỡ ngược” — đoạn code viết năm 2015 hôm nay vẫn biên dịch ngon lành trên Rust hiện đại.</p>
+                </div>
+                <div class="sb-end">
+                  <p>Tra cứu kỹ Chương 4 (Ownership &amp; Lifetimes) kèm ví dụ thực tế.</p>
+                  <a class="button button-gold" href="#archive">Học Ownership <span aria-hidden="true">↑</span></a>
+                </div>
+                <p class="sb-folio"><span>CHƯƠNG II · RUST 1.0</span><span>04</span></p>
+              </div>
+            </article>
+
+            <!-- Story 03 -->
+            <article class="sb-story">
+              <div class="sb-page sb-page--l">
+                <figure class="sb-photo"><img src="assets/img/stories/story-03.svg" width="1400" height="781" alt="Cargo, Async và nhân Linux"></figure>
+                <div class="sb-open">
+                  <p class="sb-kicker"><span class="sb-n">03</span><span class="sb-car">CARGO · ASYNC · LINUX KERNEL</span><span class="sb-years">2018 – 2026</span></p>
+                  <h3 class="sb-title">Từ WebAssembly tới nhân Linux.</h3>
+                  <p class="sb-stand">Cách Cargo, async/.await và hệ thống Edition đưa Rust trở thành ngôn ngữ được yêu thích nhất gần một thập kỷ liên tiếp.</p>
+                </div>
+                <p class="sb-folio"><span>RUSTFOLIO · CHƯƠNG III</span><span>05</span></p>
+              </div>
+              <div class="sb-page sb-page--r">
+                <p class="sb-run"><span>BIÊN NIÊN SỬ LẬP TRÌNH HỆ THỐNG</span><span>2018 – 2026</span></p>
+                <div class="sb-text">
+                  <p class="sb-lede">Nếu Borrow Checker là bộ não thì <strong>Cargo</strong> chính là đôi cánh của Rust. Việc gom build, quản lý gói, định dạng, linter và kiểm thử vào một lệnh duy nhất khiến trải nghiệm lập trình hệ thống mượt mà chưa từng có.</p>
+                  <p>Năm 2019, <code>async/.await</code> ổn định với thiết kế state machine không cấp phát thừa, mở đường cho các hạ tầng mạng hàng triệu kết nối như Cloudflare, Discord và AWS Firecracker.</p>
+                  <p>Đến phiên bản Linux 6.1, Rust chính thức trở thành ngôn ngữ thứ hai bên cạnh C được chấp nhận thẳng vào nhân Linux — và tiếp tục tiến hóa qua Rust Edition 2024 với <code>LazyLock</code>, <code>let ... else</code> và <code>unsafe</code> minh bạch hơn nữa.</p>
+                </div>
+                <div class="sb-end">
+                  <p>Khám phá Chương 10 (Async/Đa luồng) &amp; Chương 13 (Cargo &amp; rustup).</p>
+                  <a class="button button-gold" href="#archive">Xem lệnh Cargo <span aria-hidden="true">↑</span></a>
+                </div>
+                <p class="sb-folio"><span>CHƯƠNG III · HIỆN ĐẠI</span><span>06</span></p>
+              </div>
+            </article>
+          </div>
+
+          <div class="sb-steps" role="tablist" aria-label="Ba chương lịch sử Rust">
+            <span class="sb-thumb" aria-hidden="true"></span>
+            <button type="button" data-step="0" aria-current="step">2006 · Khởi nguồn</button>
+            <button type="button" data-step="1">2015 · Rust 1.0</button>
+            <button type="button" data-step="2">2024 · Hệ sinh thái</button>
+          </div>
+        </div>
+
+        <div class="sb-lib">
+          <p class="eyebrow">TÀI LIỆU THAM KHẢO TÍCH HỢP</p>
+          <strong>13</strong>
+          <h3>Chuyên đề trọn vẹn từ <code>rust.md</code></h3>
+          <p class="sb-lib-p">Mọi bảng cú pháp trong tệp <code>rust.md</code> của bạn đều đã được đưa đầy đủ vào Rustfolio, bổ sung thêm ví dụ chạy được, giải thích trực quan và 22 lệnh thư viện chuẩn / Cargo thực chiến.</p>
+          <a class="text-link" href="#archive">Tra cứu ngay <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SPEC BATTLE ARENA + 1080x1350 BATTLE CARD POSTER -->
+    <section id="specbattle" class="chapter" aria-label="Đấu trường Spec Battle: so sánh 15 trụ cột Rust">
+      <div class="section-meta">
+        <span>05 / ĐẤU TRƯỜNG SPEC BATTLE</span>
+        <span>15 TRỤ CỘT RUST · 8 TIÊU CHÍ ĐỊNH LƯỢNG.</span>
+      </div>
+      <div class="battle-head">
+        <div>
+          <p class="eyebrow reveal">SO SÁNH TRỰC DIỆN</p>
+          <h2 class="display reveal">Đặt hai trụ cột cạnh nhau, <em>để số liệu phân định.</em></h2>
+        </div>
+        <p class="lead reveal">Bấm vào bất kỳ thẻ đối thủ nào để chọn trong 15 khái niệm &amp; công cụ Rust biểu tượng, xem 8 tiêu chí chấm điểm tự động và xuất Poster PNG <code>1080 × 1350</code> sắc nét.</p>
+      </div>
+
+      <div class="arena" data-arena>
+        <div class="duel" data-duel>
+          <div class="duel-car" data-side="0" data-glint></div>
+          <div class="duel-board">
+            <div class="duel-score">
+              <span class="duel-n" data-score="0"><span>0</span></span>
+              <span class="duel-vs">VS</span>
+              <span class="duel-n" data-score="1"><span>0</span></span>
+            </div>
+            <ul class="duel-rows"></ul>
+          </div>
+          <div class="duel-car" data-side="1" data-glint></div>
+
+          <div class="duel-verdict" role="status" aria-live="polite">
+            <span class="duel-verdict-kicker">Chiến thắng</span>
+            <span class="duel-verdict-brand"></span>
+            <span class="duel-verdict-name"></span>
+            <span class="duel-verdict-score"></span>
+          </div>
+        </div>
+
+        <div class="duel-foot">
+          <div class="duel-actions">
+            <button class="duel-replay" type="button" data-duel-replay>
+              <svg aria-hidden="true"><use href="#i-replay"/></svg>
+              Đấu lại
+            </button>
+            <button class="button button-gold duel-cardbtn" type="button" data-card-open>
+              <svg aria-hidden="true"><use href="#i-cards"/></svg>
+              Xuất Battle Card PNG
+            </button>
+          </div>
+          <p class="battle-fine">Các chỉ số định lượng phản ánh đặc trưng thiết kế của Rust (an toàn bộ nhớ, chi phí runtime, khung stack, độ khó học &amp; tổ hợp chuẩn).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: DAILY STATS, GALLERY & DISTINCTIONS -->
+    <section id="quotidien" class="owners chapter" aria-label="Thống kê kho lệnh, bộ sưu tập và huy hiệu Rustacean">
+      <div class="section-meta">
+        <span>06 / TOÀN CẢNH HỆ SINH THÁI</span>
+        <span>THỐNG KÊ, MẪU CODE &amp; 6 HUY HIỆU RUSTACEAN.</span>
+      </div>
+      <p class="eyebrow reveal">NHÌN TỔNG THỂ HỆ NGÔN NGỮ</p>
+      <h2 class="display reveal">Mọi mảnh ghép của Rust, <em>gắn kết chặt chẽ.</em></h2>
+      <p class="lead reveal">Từ 13 chương cú pháp chuẩn đến 6 mẫu chương trình <code>.rs</code> hoàn chỉnh — mọi phần kiến thức đều liên kết chéo giúp bạn tra cứu một lệnh là nắm luôn cả cụm lệnh đi cùng.</p>
+
+      <div class="owners-row">
+        <!-- Daily Phone 1: Statistics Donut -->
+        <div class="owner-item">
+          <div class="phone">
+            <div class="live-screen" data-live>
+              <div class="ios">
+                <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
+                <div class="ios-body">
+                  <div><p class="ios-h2">Thống kê</p><p class="ios-sub">Phân bổ 150 lệnh Rust</p></div>
+                  <div class="ios-stats-hero">
+                    <div><p class="ios-kicker">TỔNG SỐ MỤC</p><div class="ios-stats-big">150</div></div>
+                    <div style="text-align:right"><p class="ios-sub">C++17/20/23</p><b style="font:500 5.4cqw/1 var(--serif);color:var(--champagne)">100% map</b></div>
+                  </div>
+                  <div class="ios-stats-cards">
+                    <div class="ios-stats-card"><svg style="width:4cqw;height:4cqw;color:var(--champagne)"><use href="#i-bolt"/></svg><b>13<small>nhóm</small></b><span>ĐÚNG CHUẨN RUST.MD</span></div>
+                    <div class="ios-stats-card"><svg style="width:4cqw;height:4cqw;color:var(--champagne)"><use href="#i-seal"/></svg><b>6<small>mẫu .rs</small></b><span>COPY CHẠY NGAY</span></div>
+                  </div>
+                  <div class="ios-donut-box">
+                    <div class="ios-donut-wrap">
+                      <svg viewBox="0 0 120 120" data-sweep="289">
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="11"/>
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="#c9a961" stroke-width="11" stroke-dasharray="0 289" stroke-dashoffset="0" data-seg="0,0.30"/>
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="#44b371" stroke-width="11" stroke-dasharray="0 289" stroke-dashoffset="-87" data-seg="0.30,0.56"/>
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="#578cff" stroke-width="11" stroke-dasharray="0 289" stroke-dashoffset="-162" data-seg="0.56,0.80"/>
+                        <circle cx="60" cy="60" r="46" fill="none" stroke="#e04850" stroke-width="11" stroke-dasharray="0 289" stroke-dashoffset="-231" data-seg="0.80,1.00"/>
+                      </svg>
+                      <div class="ios-donut-center"><b>13</b><span>CHƯƠNG</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span>01 · PHÂN BỔ ĐẦY ĐỦ</span>
+          <h3>13 chương cân đối</h3>
+          <p>Bao phủ liền mạch từ biến cơ bản, kiểu dữ liệu, Ownership, Trait, Collections, Async cho tới toàn bộ bộ lệnh <code>cargo</code> và <code>rustup</code>.</p>
+        </div>
+
+        <!-- Daily Phone 2: Gallery & Spec Battle Record -->
+        <div class="owner-item">
+          <div class="phone">
+            <div class="live-screen" data-live>
+              <div class="ios">
+                <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
+                <div class="ios-body">
+                  <div><p class="ios-h2">Mẫu chuẩn .rs</p><p class="ios-sub">6 kiến trúc thực chiến sẵn sàng</p></div>
+                  <div class="ios-stats-hero">
+                    <div><p class="ios-kicker">SPEC BATTLE</p><div style="font:600 4.2cqw/1.2 var(--mono);margin-top:1cqw">Iterator 5–3 match</div></div>
+                    <span class="ios-done-pill">Zero-Cost</span>
+                  </div>
+                  <div class="ios-gal-grid">
+                    <div class="ios-gal-tile"><img src="assets/img/lifestyle/gallery-1.svg" style="--d:.12s" alt="Zero-cost Rust struct" loading="lazy"></div>
+                    <div class="ios-gal-tile"><img src="assets/img/items/item-06-green.svg" style="--d:.26s" alt="Borrow checker" loading="lazy"></div>
+                    <div class="ios-gal-tile"><img src="assets/img/items/item-11-ruby.svg" style="--d:.40s" alt="Arc Mutex" loading="lazy"></div>
+                    <div class="ios-gal-tile"><img src="assets/img/items/item-12-sapphire.svg" style="--d:.54s" alt="HashMap Entry API" loading="lazy"></div>
+                  </div>
+                  <span class="ios-btn-gold" style="margin-top:auto">Mở 6 mẫu code .rs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span>02 · THỰC HÀNH NGAY</span>
+          <h3>6 mẫu tệp .rs hoàn chỉnh</h3>
+          <p>Mỗi mẫu đều copy hoặc tải trực tiếp về máy, biên dịch ngay với <code>rustc</code> mà không cần cài thêm thư viện ngoài nào.</p>
+        </div>
+
+        <!-- Daily Phone 3: Rustacean Distinctions -->
+        <div class="owner-item">
+          <div class="phone">
+            <div class="live-screen" data-live>
+              <div class="ios">
+                <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
+                <div class="ios-body">
+                  <div><p class="ios-h2">Huy hiệu</p><p class="ios-sub">6 năng lực cốt lõi Rustacean</p></div>
+                  <div class="ios-ring-card">
+                    <div class="ios-ring-wrap">
+                      <svg viewBox="0 0 120 120">
+                        <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/>
+                        <circle cx="60" cy="60" r="48" fill="none" stroke="#c9a961" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 301.6" data-ring="0.86" data-len="301.6" style="opacity:0"/>
+                      </svg>
+                      <div class="ios-ring-text"><b>13<small>/13</small></b><span>CHƯƠNG</span></div>
+                    </div>
+                  </div>
+                  <div class="ios-medals">
+                    <div class="ios-medal" style="--d:.12s"><span class="ios-medal-disc"><svg><use href="#i-item"/></svg></span><strong>Ownership</strong><small>CORE</small></div>
+                    <div class="ios-medal" style="--d:.22s"><span class="ios-medal-disc"><svg><use href="#i-bolt"/></svg></span><strong>Zero-Cost</strong><small>ITER</small></div>
+                    <div class="ios-medal" style="--d:.32s"><span class="ios-medal-disc"><svg><use href="#i-seal"/></svg></span><strong>No Null</strong><small>OPTION</small></div>
+                    <div class="ios-medal" style="--d:.42s"><span class="ios-medal-disc"><svg><use href="#i-gear"/></svg></span><strong>Cargo Pro</strong><small>CLI</small></div>
+                    <div class="ios-medal" style="--d:.52s"><span class="ios-medal-disc"><svg><use href="#i-speed"/></svg></span><strong>Fearless</strong><small>SYNC</small></div>
+                    <div class="ios-medal" style="--d:.62s"><span class="ios-medal-disc"><svg><use href="#i-engine"/></svg></span><strong>C/C++ FFI</strong><small>ABI</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <span>03 · LÀM CHỦ TOÀN DIỆN</span>
+          <h3>6 cột mốc Rustacean</h3>
+          <p>Nắm vững 6 trụ cột này là bạn đủ năng lực viết hệ thống sản xuất, công cụ CLI, backend hiệu năng cao hay thư viện FFI tích hợp C++.</p>
+        </div>
+      </div>
+
+      <div class="daily-grid">
+        <article data-glint>
+          <span>01 · CHUYỂN TỪ C++ SANG RUST</span>
+          <h3>Ánh xạ trực diện từng khái niệm.</h3>
+          <p>Mọi mục đều ghi rõ tương đương C++17/20/23 như <code>std::unique_ptr</code> -> <code>Box&lt;T&gt;</code>, <code>std::variant</code> -> <code>enum</code>, <code>std::expected</code> -> <code>Result</code>, kèm điểm khác biệt dễ bẫy.</p>
+        </article>
+        <article data-glint>
+          <span>02 · CẢNH BÁO AN TOÀN RÕ RÀNG</span>
+          <h3>Đánh dấu mọi điểm cần cẩn trọng.</h3>
+          <p>Các lệnh dễ gây panic hoặc UB như <code>static mut</code>, <code>unsafe</code>, <code>.unwrap()</code>, <code>panic!</code>, ép kiểu <code>as</code> thu hẹp đều có nhãn đỏ cảnh báo kèm giải pháp thay thế an toàn.</p>
+        </article>
+        <article data-glint>
+          <span>03 · TRA CỨU TỨC THÌ KHÔNG ĐỘ TRỄ</span>
+          <h3>Tìm tiếng Việt không dấu &amp; phím <code>/</code>.</h3>
+          <p>Gõ <code>vong lap</code>, <code>con tro</code>, <code>std::vector</code> hay <code>cargo clippy</code> — kho 150 lệnh lọc tức thì ngay trên trình duyệt, không cần mạng hay tài khoản.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 8: MONOCHROMATIC STUDIO SLIDESHOW -->
+    <section id="galerie" class="showcase chapter" aria-label="Triển lãm studio 6 trụ cột Rust">
+      <div class="section-meta">
+        <span>07 / TRIỂN LÃM STUDIO</span>
+        <span>SÁU TRỤ CỘT ĐỊNH HÌNH NGÔN NGỮ RUST.</span>
+      </div>
+      <div class="showcase-head">
+        <div>
+          <p class="eyebrow reveal">BỘ SƯU TẬP CHÂN DUNG</p>
+          <h2 class="display reveal">Sáu trụ cột, <em>sáu sắc thái kỹ thuật.</em></h2>
+        </div>
+        <p class="lead reveal">Mỗi khái niệm nền tảng được khắc họa trong ánh sáng studio đơn sắc đồng điệu — bấm mũi tên hoặc vuốt ngang để xem lần lượt.</p>
+      </div>
+
+      <div class="slideshow" data-slideshow style="--glow: 18 64 196">
+        <div class="ss-glow" aria-hidden="true"></div>
+        <div class="ss-stage" tabindex="0" aria-label="Trình chiếu 6 trụ cột Rust">
+          <img class="ss-slide is-current" src="assets/img/items/item-07-blue.svg" data-glow="18 64 196" alt="async/.await — Future Core 2019">
+          <img class="ss-slide" src="assets/img/items/item-13-chrome.svg" data-glow="185 190 198" alt="trait / impl — Đa hình tĩnh và động" aria-hidden="true">
+          <img class="ss-slide" src="assets/img/items/item-09-yellow.svg" data-glow="215 162 5" alt="cargo — Trình quản lý dự án & gói crates.io" aria-hidden="true">
+          <img class="ss-slide" src="assets/img/items/item-06-green.svg" data-glow="31 107 63" alt="&amp;mut Borrow — Luật mượn độc quyền không Data Race" aria-hidden="true">
+          <img class="ss-slide" src="assets/img/items/item-05-red.svg" data-glow="181 22 26" alt="Result&lt;T, E&gt; — Xử lý lỗi tường minh với toán tử ?" aria-hidden="true">
+          <img class="ss-slide" src="assets/img/items/item-01-ivory.svg" data-glow="201 169 97" alt="Ownership — Nền tảng an toàn bộ nhớ không cần GC" aria-hidden="true">
+
+          <div class="ss-ui">
+            <div class="ss-captions">
+              <p class="ss-caption is-current"><span>FUTURE CORE · 2019</span><b>async / .await</b><small>State machine biên dịch · Không cấp phát thừa · Tương đương C++20 co_await</small></p>
+              <p class="ss-caption"><span>POLYMORPHISM · 2015</span><b>trait / impl</b><small>Đa hình tĩnh Monomorphization (0ns) &amp; Trait Object dyn Trait</small></p>
+              <p class="ss-caption"><span>CRATE ENGINE · 2014</span><b>cargo</b><small>Một công cụ duy nhất cho build, test, fmt, clippy, doc và crates.io</small></p>
+              <p class="ss-caption"><span>BORROW CHECKER · 2015</span><b>&amp;mut Borrow</b><small>Nhiều &amp;T đọc cùng lúc HOẶC duy nhất một &amp;mut T sửa đổi</small></p>
+              <p class="ss-caption"><span>ERROR MODEL · 2015</span><b>Result&lt;T, E&gt; &amp; ?</b><small>Mọi lỗi có thể phục hồi đều rõ ràng trong kiểu trả về — không exception ẩn</small></p>
+              <p class="ss-caption"><span>RUST FOUNDATION · 2015</span><b>Ownership</b><small>Mỗi giá trị một chủ sở hữu · Tự giải phóng RAII · Zero Garbage Collector</small></p>
+            </div>
+            <div class="ss-transport">
+              <button class="ss-btn" type="button" data-ss="prev" aria-label="Ảnh trước"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+              <button class="ss-btn ss-btn--main" type="button" data-ss="toggle" aria-label="Tạm dừng">
+                <svg class="ss-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+                <svg class="ss-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </button>
+              <button class="ss-btn" type="button" data-ss="next" aria-label="Ảnh tiếp theo"><svg style="transform:rotate(180deg)" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+            </div>
+          </div>
+          <span class="visually-hidden" data-ss-live aria-live="polite"></span>
+        </div>
+        <p class="caption">CHỤP STUDIO ĐƠN SẮC · 6 TRỤ CỘT RUSTFOLIO</p>
+      </div>
+      <a class="text-link" href="#specbattle">Đưa các trụ cột vào đấu trường Spec Battle <span aria-hidden="true">↑</span></a>
+    </section>
+
+    <!-- SECTION 9: PRIVACY & SECRET PROTECTION (FACE ID + DYNAMIC ISLAND) -->
+    <section id="prive" class="privacy chapter" aria-label="Bảo mật khóa Cargo và an toàn bộ nhớ">
+      <div class="section-meta">
+        <span>08 / AN TOÀN &amp; BẢO MẬT</span>
+        <span>KHÔNG RÒ RỈ BỘ NHỚ, KHÔNG LỘ KHÓA CRATE.</span>
+      </div>
+      <div class="split">
+        <div>
+          <p class="eyebrow reveal">AN TOÀN TỪ GỐC</p>
+          <h2 class="display reveal">Bộ nhớ được khóa chặt. <em>Bí mật luôn kín đáo.</em></h2>
+          <p class="lead reveal">Trong Rust, bạn không chỉ bảo vệ bộ nhớ bằng <code>#![forbid(unsafe_code)]</code> mà còn bảo vệ khóa xuất bản <code>CARGO_REGISTRY_TOKEN</code> trong <code>~/.cargo/credentials.toml</code> với quyền <code>0600</code> và biến môi trường đọc qua <code>std::env::var</code> — không bao giờ ghi cứng mật khẩu trong mã nguồn.</p>
+          <p class="lead reveal">Rustfolio cũng chạy 100% cục bộ trên máy của bạn: không đăng nhập, không gửi mã nguồn hay dữ liệu tra cứu lên bất kỳ máy chủ nào.</p>
+        </div>
+
+        <div class="split-media">
+          <div class="phone pv-phone is-clear" data-privacy>
+            <div class="pv-island" aria-hidden="true">
+              <svg class="pv-faceid" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+                <g class="pv-fid-frame"><path d="M16 32V22a6 6 0 0 1 6-6h10M68 16h10a6 6 0 0 1 6 6v10M84 68v10a6 6 0 0 1-6 6H68M32 84H22a6 6 0 0 1-6-6V68"/></g>
+                <g class="pv-fid-face"><path d="M36 38v7M64 38v7M50 38v14a4 4 0 0 1-4 4h-2M36 62c4 5 9 7 14 7s10-2 14-7"/></g>
+                <circle class="pv-fid-ring" cx="50" cy="50" r="34" stroke="#44b371" pathLength="100"/>
+                <path class="pv-fid-check" d="M35 51l10 10 21-22" stroke="#44b371" pathLength="100"/>
+              </svg>
+            </div>
+            <div class="live-screen pv-screen">
+              <div class="ios">
+                <div class="pv-lock" aria-hidden="true">
+                  <div class="pv-lock-body">
+                    <span class="pv-lock-brand">RUSTFOLIO</span>
+                    <svg class="pv-lock-icon" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="13" width="16" height="13" rx="3"/><path d="M7.5 13V9a4.5 4.5 0 0 1 9 0v4"/></svg>
+                    <span class="pv-lock-text">Đã khóa credentials.toml</span>
+                  </div>
+                  <svg class="pv-lock-wait" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" opacity=".6"/></svg>
+                </div>
+
+                <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
+                <div class="ios-tools">
+                  <span class="ios-pill ios-pill--ic"><svg><use href="#i-filter"/></svg></span>
+                  <span class="ios-pill" style="padding:0 1.4cqw">
+                    <button class="pv-eye-btn" type="button" aria-pressed="false" aria-label="Ẩn giá trị bí mật">
+                      <svg><use href="#i-eye-off"/></svg>
+                    </button>
+                    <svg style="width:4.1cqw;height:4.1cqw;margin-right:1.6cqw"><use href="#i-gear"/></svg>
+                  </span>
+                </div>
+
+                <div class="ios-body">
+                  <p class="ios-hello">Biến bảo mật</p>
+                  <div>
+                    <p class="ios-kicker">CARGO_REGISTRY_TOKEN</p>
+                    <p class="ios-val" style="font-family:var(--mono);font-size:7.2cqw">
+                      <span class="pv-val-slot"><span class="pv-val-clear">cio_9f4e2a8c</span><span class="pv-val-mask">• • • • • • •</span></span>
+                    </p>
+                  </div>
+                  <div class="ios-statbar"><span>forbid(unsafe)</span><i>·</i><span>0600</span><i>·</i><span>Zeroize</span></div>
+                  <div class="ios-actions">
+                    <div style="display:flex;align-items:center;gap:1.8cqw">
+                      <span class="ios-pill ios-pill--ic"><svg><use href="#i-grid"/></svg></span>
+                      <span class="ios-filterchip">Safe Rust · 3 ×</span>
+                    </div>
+                    <span class="ios-pill">⚑ Bảo mật</span>
+                  </div>
+                  <div class="ios-card">
+                    <img src="assets/img/items/item-08-silver.svg" alt="Option null-free safety" loading="lazy">
+                    <div class="ios-card-scrim"></div>
+                    <div class="ios-card-top"><span class="ios-badge"><svg><use href="#i-item"/></svg></span><span class="ios-badge"><svg><use href="#i-heart"/></svg></span></div>
+                    <div class="ios-card-info">
+                      <span class="ios-card-brand">CRATES.IO VAULT</span>
+                      <span class="ios-card-name">credentials.toml</span>
+                      <div class="ios-card-foot">
+                        <span>~/.cargo/ · std::env</span>
+                        <span class="ios-card-price"><span class="pv-val-slot"><span class="pv-val-clear">TLS 1.3</span><span class="pv-val-mask">• • • •</span></span></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ios-tabbar">
+                  <span class="ios-tab is-active"><svg><use href="#i-item"/></svg>Kho lệnh</span>
+                  <span class="ios-tab"><svg><use href="#i-stats"/></svg>Thống kê</span>
+                  <span class="ios-tab"><svg><use href="#i-medal"/></svg>Huy hiệu</span>
+                  <span class="ios-tab"><svg><use href="#i-book"/></svg>Stories</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="caption pv-note">NHẤN BIỂU TƯỢNG CON MẮT TRÊN ĐIỆN THOẠI ĐỂ BẬT/TẮT CHE KHÓA CARGO</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: LEARNING TRACKS COMPARISON (with blur-roll toggle) -->
+    <section id="premium" class="premium chapter" aria-label="Lộ trình học ngôn ngữ Rust bài bản">
+      <div class="section-meta">
+        <span>09 / LỘ TRÌNH HỌC RUST</span>
+        <span>ĐI TỪ NỀN TẢNG TỚI LÀM CHỦ HỆ THỐNG.</span>
+      </div>
+      <p class="eyebrow reveal">CHỌN LỘ TRÌNH PHÙ HỢP</p>
+      <h2 class="display reveal">Nắm vững 25 lệnh lõi. <em>Mở rộng tới toàn tập.</em></h2>
+      <p class="lead reveal">Toàn bộ kho kiến thức Rustfolio miễn phí 100%, không cần máy chủ ngoài. Hãy chuyển nút bên phải để xem nhanh cấu trúc nội dung.</p>
+
+      <div class="pricing-grid">
+        <article class="price-card" data-glint>
+          <p class="eyebrow">GIAI ĐOẠN 01 · NỀN TẢNG RUST</p>
+          <h3>Viết chương trình Rust đầu tiên.</h3>
+          <p class="amount">25 <small>lệnh lõi</small></p>
+          <p class="price-note">Đủ để tự tin vượt qua tuần đầu tiên với Borrow Checker.</p>
+          <ul class="check-list">
+            <li>Biến <code>let</code> / <code>let mut</code>, kiểu số, <code>&amp;str</code> vs <code>String</code>, <code>Vec&lt;T&gt;</code></li>
+            <li>Hiểu đúng <code>Move</code>, <code>Copy</code>, mượn đọc <code>&amp;T</code> và mượn sửa <code>&amp;mut T</code></li>
+            <li>Làm chủ <code>enum</code>, <code>match</code>, <code>if let</code>, <code>Option</code>, <code>Result</code> và toán tử <code>?</code></li>
+            <li>Duyệt dữ liệu bằng <code>for x in &amp;v</code> và <code>.iter().filter().map().collect()</code></li>
+            <li>Chạy dự án bằng <code>cargo new</code>, <code>cargo check</code>, <code>cargo run</code>, <code>cargo test</code></li>
+          </ul>
+          <a class="text-link" href="#archive">Lọc ngay nhóm Cơ bản <span aria-hidden="true">↑</span></a>
+        </article>
+
+        <article class="price-card is-premium" data-glint>
+          <p class="eyebrow">GIAI ĐOẠN 02 · TOÀN TẬP PRODUCTION</p>
+          <h3>Làm chủ toàn bộ Rustfolio, <em>không bỏ sót.</em></h3>
+          <div class="billing-toggle" role="group" aria-label="Chuyển đổi thông số bộ tài liệu">
+            <button type="button" data-billing="annual" aria-pressed="true">Kho lệnh <span>13 nhóm</span></button>
+            <button type="button" data-billing="monthly" aria-pressed="false">Mẫu .rs</button>
+            <button type="button" data-billing="lifetime" aria-pressed="false">Đối chiếu C++</button>
+          </div>
+          <p class="amount"><span id="premium-price">150</span> <small><span id="premium-period">lệnh chuẩn</span></small></p>
+          <p class="price-note" id="premium-billing">Bao phủ trọn vẹn 13 chương Rust từ Ownership, Trait, Async đến Cargo &amp; rustc.</p>
+          <ul class="check-list">
+            <li>Trọn vẹn 150 mục tra cứu tiếng Việt dễ hiểu (100% nội dung <code>rust.md</code> + mở rộng)</li>
+            <li>Đối chiếu trực tiếp C++17/20/23 trên từng thẻ &amp; hộp thoại chi tiết</li>
+            <li>6 tệp mẫu <code>.rs</code> chạy ngay (CLI, Ownership/Cow, Custom Error, Trait, Đa luồng, Log Test)</li>
+            <li>Đấu trường Spec Battle so sánh 15 trụ cột + xuất ảnh Poster PNG <code>1080×1350</code></li>
+            <li>Tải tệp Markdown <code>rustfolio-cheatsheet.md</code> tra cứu offline mọi lúc</li>
+          </ul>
+          <p class="price-fine">Cập nhật theo chuẩn Rust 1.85+ và Rust Edition 2021 / 2024 (bao gồm <code>let ... else</code>, <code>thread::scope</code>, <code>OnceLock</code>, <code>LazyLock</code>).</p>
+        </article>
+      </div>
+      <p class="pricing-footnote">Mẹo: nhấn nút <strong>Tải Rust Cheatsheet .md</strong> bên dưới để lưu trọn bộ 150 lệnh Rust kèm bảng đối chiếu C++ về máy đọc offline.</p>
+    </section>
+
+    <!-- SECTION 11: FAQ ACCORDION -->
+    <section id="faq" class="home-faq chapter" aria-label="Sáu câu hỏi thường gặp nhất khi học Rust">
+      <div class="faq-layout">
+        <div>
+          <p class="eyebrow reveal">GIẢI ĐÁP NHANH</p>
+          <h2 class="display reveal">Trước khi <em>gõ cargo run.</em></h2>
+          <a class="text-link" href="#archive">Quay lại kho 150 lệnh <span aria-hidden="true">↑</span></a>
+        </div>
+        <div>
+          <details class="faq-item">
+            <summary>Khi nào nên dùng <code>rustc main.rs</code> và khi nào dùng <code>cargo</code>?<span class="pm" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Dùng <code>rustc main.rs &amp;&amp; ./main</code> khi bạn chỉ thử nhanh một tệp <code>.rs</code> đơn lẻ không dùng thư viện ngoài. Với mọi dự án từ 2 tệp trở lên hoặc có cài crate từ <code>crates.io</code>, hãy luôn dùng <code>cargo new</code>, <code>cargo check</code>, <code>cargo run</code> và <code>cargo build --release</code>.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Khác nhau cốt lõi giữa <code>&amp;str</code> và <code>String</code> là gì?<span class="pm" aria-hidden="true">+</span></summary>
+            <div class="faq-body"><code>String</code> là chuỗi <strong>sở hữu</strong> cấp phát trên Heap (tương tự <code>std::string</code> C++), có thể thay đổi nội dung và lưu trong <code>struct</code>. Còn <code>&amp;str</code> là lát cắt <strong>mượn chỉ đọc</strong> (tương tự <code>std::string_view</code>), không tốn copy — hãy luôn chọn <code>&amp;str</code> cho tham số hàm chỉ cần đọc chuỗi!</div>
+          </details>
+          <details class="faq-item">
+            <summary>Tại sao Rust không có <code>null</code>, không có <code>try/catch</code> exception?<span class="pm" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Rust thay <code>null</code> bằng <code>Option&lt;T&gt;</code> (<code>Some</code>/<code>None</code>) và thay exception ẩn bằng <code>Result&lt;T, E&gt;</code> (<code>Ok</code>/<code>Err</code>) kết hợp toán tử <code>?</code>. Nhờ đó trình biên dịch bắt buộc bạn xử lý mọi khả năng rỗng hoặc lỗi ngay lúc viết code thay vì để chương trình sập bất ngờ lúc chạy.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Làm sao vượt qua lỗi Borrow Checker phổ biến nhất (<code>E0382</code> &amp; <code>E0502</code>)?<span class="pm" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Với lỗi <code>E0382</code> (dùng biến sau khi move): truyền tham chiếu <code>&amp;x</code> thay vì truyền giá trị, hoặc gọi <code>.clone()</code> nếu thật sự cần bản sao. Với lỗi <code>E0502</code> (vừa mượn <code>&amp;</code> vừa mượn <code>&amp;mut</code>): kết thúc đoạn dùng tham chiếu đọc trước khi tạo tham chiếu sửa đổi, hoặc dùng <code>std::mem::take</code>.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Từ C++ sang Rust, những điểm khác biệt dễ gõ nhầm nhất là gì?<span class="pm" aria-hidden="true">+</span></summary>
+            <div class="faq-body">4 điểm cần nhớ ngay: (1) Biến mặc định bất biến — cần sửa phải thêm <code>mut</code>; (2) Gán <code>let b = a;</code> với <code>String</code>/<code>Vec</code> là <strong>move</strong> mặc định chứ không phải copy; (3) Đảo bit dùng <code>!</code> thay cho <code>~</code> và không có <code>++</code>/<code>--</code>; (4) <code>char</code> nặng 4 byte Unicode (như <code>char32_t</code>), byte đơn dùng <code>u8</code>.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Tại sao bản <code>cargo build</code> chạy chậm hơn C++ <code>-O3</code>?<span class="pm" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Mặc định <code>cargo build</code> biên dịch ở chế độ <strong>Debug</strong> (tắt toàn bộ tối ưu LLVM và bật kiểm tra tràn số nguyên) để biên dịch thật nhanh lúc lập trình. Khi triển khai hoặc đo tốc độ, hãy luôn chạy <code>cargo build --release</code> (hoặc <code>cargo run --release</code>) — tốc độ sẽ ngang ngửa C++ <code>-O3</code>!</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 12: FINAL DOWNLOAD CTA -->
+    <section id="telecharger" class="download chapter" aria-label="Tải bảng tra cứu 150 lệnh Rust offline.">
+      <img class="download-icon" src="icon-192.svg" width="84" height="84" alt="Biểu tượng Rustfolio">
+      <p class="eyebrow reveal">BƯỚC TIẾP THEO</p>
+      <h2 class="display reveal">Lưu trọn 150 lệnh Rust <em>để tra cứu mọi lúc.</em></h2>
+      <p class="lead reveal">Tải tệp Markdown <code>rustfolio-cheatsheet.md</code> chứa đầy đủ 13 chương, cú pháp chuẩn, đối chiếu C++17/20/23 và lệnh <code>rustc</code>/<code>cargo</code> — mở cực nhanh trong VS Code hoặc trình xem bất kỳ ngay cả khi không có mạng.</p>
+      <button class="appstore-badge appstore-badge--large" type="button" data-download-pack aria-label="Tải xuống rustfolio-cheatsheet.md">
+        <img src="assets/img/apple/badge-download-rs.svg" width="216" height="54" alt="Tải Rust Cheatsheet .md">
+      </button>
+      <span class="download-note">Biên dịch nhanh: rustc main.rs &amp;&amp; ./main  |  Dự án chuẩn: cargo new app &amp;&amp; cargo run</span>
+
+      <div class="download-qr">
+        <div class="qr-tile" aria-hidden="true">
+          <svg viewBox="0 0 37 37" fill="currentColor">
+            <path d="M0 0h7v7H0zm1 1v5h5V1zm1 1h3v3H2zm8-2h2v1h-2zm3 0h1v2h-1zm2 0h3v1h-3zm4 0h1v3h-1zm2 0h2v1h-2zm3 0h2v2h-2zm6 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM9 2h2v2H9zm4 1h2v1h-2zm3 0h2v2h-2zm4 0h3v1h-3zm4 1h2v2h-2zM9 5h1v2H9zm2 0h3v2h-3zm5 1h2v2h-2zm4 0h2v2h-2zm5 0h2v1h-2zM0 8h2v2H0zm3 0h2v1H3zm3 0h2v2H6zm3 1h3v1H9zm4 0h2v2h-2zm4-1h2v2h-2zm4 1h2v2h-2zm4-1h3v1h-3zm5 1h2v2h-2zm3 0h4v1h-4zM1 11h3v2H1zm4 0h2v3H5zm3 1h2v2H8zm4-1h3v2h-3zm4 1h2v2h-2zm4-1h2v3h-2zm3 0h3v2h-3zm4 1h2v2h-2zm3-1h3v2h-3zm4 1h3v2h-3zM0 14h2v3H0zm3 1h2v2H3zm4 0h3v2H7zm4-1h2v3h-2zm16 1h2v3h-2zm3-1h3v2h-3zm4 1h3v2h-3zM1 18h3v2H1zm4 0h2v2H5zm3 1h2v2H8zm19-1h3v2h-3zm4 0h2v3h-2zm3 1h3v2h-3zM0 21h2v3H0zm3 1h3v2H3zm4-1h3v2H7zm4 1h2v2h-2zm16 0h2v2h-2zm3-1h3v2h-3zm4 1h3v2h-3zM1 25h2v2H1zm4 0h2v3H5zm3-1h3v2H8zm4 1h2v2h-2zm3 0h3v2h-3zm4-1h2v3h-2zm3 1h3v2h-3zm4 0h2v2h-2zm3-1h3v2h-3zm4 1h3v2h-3zM0 30h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zm7-3h2v2H9zm3 0h3v1h-3zm4 0h2v3h-2zm3 0h3v2h-3zm4 1h2v2h-2zm3-1h2v2h-2zm3 0h3v3h-3zm4 1h4v2h-4zM9 32h3v2H9zm4 0h2v3h-2zm4 1h3v2h-3zm4-1h2v2h-2zm3 1h3v2h-3zm4-1h2v3h-2zm3 1h2v2h-2zm3-1h3v2h-3zM9 35h2v2H9zm3 0h3v2h-3zm4 0h2v2h-2zm4 0h3v2h-3zm5 0h2v2h-2zm4 0h3v2h-3zm5 0h3v2h-3z"/>
+          </svg>
+          <span class="qr-logo"></span>
+        </div>
+        <p class="qr-text"><strong>Chạy máy chủ cục bộ trên Ubuntu?</strong>Chạy <code>./src/run.sh --rust</code> trong thư mục dự án để đóng gói vào <code>./build/rust</code> và mở tại <code>http://127.0.0.1:8765</code>.</p>
+      </div>
+      <a class="text-link" href="#archive">Mở lại kho 150 lệnh Rust <span aria-hidden="true">↑</span></a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a class="wordmark" href="#contenu"><img src="favicon.svg" width="26" height="26" alt="Rustfolio">RUSTFOLIO</a>
+        <p>Nghệ thuật lập trình hệ thống bằng Rust.</p>
+        <div class="footer-actions">
+          <a class="text-link" href="#archive">Kho 150 lệnh <span aria-hidden="true">↑</span></a>
+          <a class="text-link" href="#specbattle">Spec Battle <span aria-hidden="true">↑</span></a>
+          <a class="text-link" href="#stories">Lịch sử Rust <span aria-hidden="true">↑</span></a>
+          <a class="text-link" href="#contenu">Về đầu trang <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <nav aria-label="Liên kết nhanh">
+          <a href="#archive">Tra cứu 150 lệnh</a>
+          <a href="#garage">Trình diễn</a>
+          <a href="#echeances">Cargo &amp; Test</a>
+          <a href="#stories">Lịch sử Rust</a>
+          <a href="#specbattle">Spec Battle</a>
+          <a href="#faq">Hỏi đáp Rust</a>
+          <a href="#telecharger" data-download-pack>Tải Cheatsheet .md</a>
+        </nav>
+        <button class="motion-toggle" type="button" aria-pressed="false">Giảm chuyển động</button>
+      </div>
+
+      <div class="footer-colophon">
+        <span>© 2026 Rustfolio</span>
+        <a href="mailto:docs@rustfolio.rs">docs@rustfolio.rs</a>
+        <span>Biên soạn đầy đủ từ rust.md &amp; Rust Edition 2024.</span>
+      </div>
+      <p class="footer-legal">Rustfolio là tài liệu tra cứu độc lập dành cho lập trình viên học và làm việc với ngôn ngữ Rust. Rust và Cargo là nhãn hiệu của Rust Foundation.</p>
+    </div>
+  </footer>
+
+  <!-- NATIVE DIALOG 1: DEEP-DIVE RUST COMMAND INSPECTOR -->
+  <dialog id="cmd-modal" class="cmd-dialog" aria-labelledby="cmd-modal-title">
+    <button class="dialog-close" type="button" data-close aria-label="Đóng">
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <div class="cmd-modal-scroll" data-cmd-modal-body></div>
+  </dialog>
+
+  <!-- NATIVE DIALOG 2: SPEC BATTLE CONTENDER PICKER -->
+  <dialog id="battle-picker" class="picker-dialog" aria-labelledby="picker-title">
+    <button class="dialog-close" type="button" data-close aria-label="Đóng">
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <div class="picker-scroll">
+      <h2 id="picker-title" class="picker-title" data-title-1="Chọn trụ cột đối đầu 01" data-title-2="Chọn trụ cột đối đầu 02">Chọn trụ cột đối đầu 01</h2>
+      <p class="picker-sub">15 trụ cột ngôn ngữ &amp; công cụ Rust biểu tượng</p>
+      <ul class="picker-grid"></ul>
+    </div>
+  </dialog>
+
+  <!-- NATIVE DIALOG 3: 1080x1350 BATTLE CARD POSTER -->
+  <dialog id="battle-card" class="card-dialog" aria-labelledby="card-title">
+    <button class="dialog-close" type="button" data-close aria-label="Đóng">
+      <svg aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <div class="card-scroll">
+      <div class="card-head">
+        <p class="card-kicker">BATTLE CARD</p>
+        <h2 id="card-title" class="card-sub">phán quyết của bạn dưới dạng poster</h2>
+      </div>
+      <div class="card-stage">
+        <div class="card-halo" aria-hidden="true"></div>
+        <canvas class="card-canvas" width="1080" height="1350" aria-label="Poster Spec Battle Card"></canvas>
+      </div>
+      <div class="card-actions">
+        <button class="button button-glass" type="button" data-card-replay>
+          <svg aria-hidden="true"><use href="#i-replay"/></svg>
+          Đấu lại
+        </button>
+        <button class="button button-gold" type="button" data-card-download>
+          <svg aria-hidden="true"><use href="#i-download"/></svg>
+          Tải ảnh PNG
+        </button>
+      </div>
+      <p class="card-note">Ảnh độ phân giải cao 1080 × 1350 px (tỷ lệ 4:5).</p>
+    </div>
+  </dialog>
+
+  <script src="assets/data/demo-data.js" defer></script>
+  <script src="assets/data/commands-part1.js" defer></script>
+  <script src="assets/data/commands-part2.js" defer></script>
+  <script src="assets/data/commands-part3.js" defer></script>
+  <script src="assets/js/studio-textures.js" defer></script>
+  <script src="assets/js/signature.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/v5.js" defer></script>
+  <script src="assets/js/archive.js" defer></script>
+</body>
+</html>

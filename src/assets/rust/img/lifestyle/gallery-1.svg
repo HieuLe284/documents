@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="520" viewBox="0 0 600 520">
+  <defs>
+    <radialGradient id="gg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#c9a961" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="520" fill="#0b0b0a"/>
+  <rect width="600" height="520" fill="url(#gg)"/>
+  <rect x="64" y="76" width="472" height="368" rx="28" fill="#141311" stroke="#c9a961" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="102" y="152" fill="#c9a961" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="600">#[derive(Debug, Clone)]</text>
+  <text x="102" y="204" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="24">struct Crate {</text>
+  <text x="102" y="250" fill="#9cd6a3" font-family="ui-monospace, Menlo, monospace" font-size="22">  name: String,</text>
+  <text x="102" y="294" fill="#8ec5ff" font-family="ui-monospace, Menlo, monospace" font-size="22">  safe: bool,</text>
+  <text x="102" y="340" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="24">}</text>
+  <text x="102" y="404" fill="#c9a961" fill-opacity="0.7" font-family="-apple-system, Inter, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="4">ZERO-COST ABSTRACTIONS</text>
+</svg>

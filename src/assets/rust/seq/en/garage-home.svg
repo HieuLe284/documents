@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="2151" viewBox="0 0 990 2151">
+  <defs>
+    <radialGradient id="topG" cx="50%" cy="14%" r="60%">
+      <stop offset="0%" stop-color="#c9a961" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0b0b0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfd3be"/>
+      <stop offset="55%" stop-color="#9e8a6b"/>
+      <stop offset="100%" stop-color="#171410"/>
+    </linearGradient>
+  </defs>
+  <rect width="990" height="2151" fill="#0b0b0a"/>
+  <rect width="990" height="2151" fill="url(#topG)"/>
+  <text x="84" y="76" fill="#f5f2ea" font-family="-apple-system, Inter, Arial, sans-serif" font-size="38" font-weight="700">9:41</text>
+  <text x="42" y="344" fill="#f5f2ea" font-family="-apple-system, Inter, Arial, sans-serif" font-size="64" font-weight="700">Rust Core</text>
+  <text x="44" y="422" fill="#c9a961" font-family="-apple-system, Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="4">◦ KHO LỆNH RUST ◦</text>
+  <text x="42" y="544" fill="#f5f2ea" font-family="Georgia, serif" font-size="108">150 lệnh</text>
+  <rect x="42" y="642" width="906" height="96" rx="26" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <text x="495" y="700" text-anchor="middle" fill="#f5f2ea" fill-opacity="0.82" font-family="-apple-system, Inter, Arial, sans-serif" font-size="26">13 nhóm · Đối chiếu C++ · Edition 2024</text>
+  <rect x="36" y="912" width="918" height="936" rx="76" fill="url(#cardG)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  <rect x="170" y="1060" width="650" height="360" rx="26" fill="#121210" stroke="#c9a961" stroke-opacity="0.4"/>
+  <text x="216" y="1146" fill="#c9a961" font-family="ui-monospace, Menlo, monospace" font-size="32" font-weight="600">fn main() -&gt; Result&lt;()&gt; {</text>
+  <text x="216" y="1216" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="30">  let mut v = vec![1, 2, 3];</text>
+  <text x="216" y="1286" fill="#d9d2c0" font-family="ui-monospace, Menlo, monospace" font-size="28">  println!("{v:?}"); Ok(())</text>
+  <rect x="36" y="1500" width="918" height="348" rx="0" fill="#080807" fill-opacity="0.82"/>
+  <text x="86" y="1648" fill="#c9a961" font-family="-apple-system, Inter, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="4">RUST FOUNDATION</text>
+  <text x="86" y="1736" fill="#f5f2ea" font-family="Georgia, serif" font-size="82">Ownership</text>
+  <text x="86" y="1796" fill="#f5f2ea" fill-opacity="0.72" font-family="ui-monospace, Menlo, monospace" font-size="26">2015 · Zero-Cost · No GC</text>
+  <rect x="46" y="1956" width="898" height="152" rx="76" fill="#161513" fill-opacity="0.92" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <text x="166" y="2046" text-anchor="middle" fill="#c9a961" font-family="-apple-system, Inter, Arial, sans-serif" font-size="24" font-weight="600">Kho lệnh</text>
+  <text x="385" y="2046" text-anchor="middle" fill="#f5f2ea" fill-opacity="0.7" font-family="-apple-system, Inter, Arial, sans-serif" font-size="24">Thống kê</text>
+  <text x="604" y="2046" text-anchor="middle" fill="#f5f2ea" fill-opacity="0.7" font-family="-apple-system, Inter, Arial, sans-serif" font-size="24">Huy hiệu</text>
+  <text x="822" y="2046" text-anchor="middle" fill="#f5f2ea" fill-opacity="0.7" font-family="-apple-system, Inter, Arial, sans-serif" font-size="24">Stories</text>
+</svg>

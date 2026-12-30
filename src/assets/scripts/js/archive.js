@@ -1,0 +1,531 @@
+/* Shellfolio — Interactive Ubuntu .sh Command Encyclopedia, Blueprint Viewer & Offline Pack Exporter */
+(function () {
+  "use strict";
+
+  var DOC = document;
+  var LEVEL_LABELS = {
+    core: "Cơ bản",
+    mid: "Trung cấp",
+    adv: "Nâng cao"
+  };
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* Vietnamese diacritic-insensitive normalizer for instant friendly search */
+  function normVN(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d");
+  }
+
+  /* Lightweight safe syntax highlighter for .sh snippets */
+  function highlightBash(code) {
+    var lines = String(code || "").split("\n");
+    return lines.map(function (line) {
+      var safe = esc(line);
+      if (/^\s*#!/.test(line)) {
+        return '<span class="hl-shebang">' + safe + "</span>";
+      }
+      if (/^\s*#/.test(line)) {
+        return '<span class="hl-comment">' + safe + "</span>";
+      }
+      /* Split trailing inline comment safely */
+      var hashIdx = -1;
+      var inS = false, inD = false;
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (ch === "'" && !inD) inS = !inS;
+        else if (ch === '"' && !inS && line[i - 1] !== "\\") inD = !inD;
+        else if (ch === "#" && !inS && !inD && (i === 0 || /\s/.test(line[i - 1]))) { hashIdx = i; break; }
+      }
+      var body = hashIdx >= 0 ? esc(line.slice(0, hashIdx)) : safe;
+      var comment = hashIdx >= 0 ? '<span class="hl-comment">' + esc(line.slice(hashIdx)) + "</span>" : "";
+
+      body = body
+        .replace(/(&quot;(?:(?!&quot;).)*?&quot;|'[^']*?')/g, '<span class="hl-str">$1</span>')
+        .replace(/(\$\{[^}]+\}|\$[A-Za-z_][A-Za-z0-9_]*|\$[@*#?$!0-9])/g, '<span class="hl-var">$1</span>')
+        .replace(/\b(if|then|elif|else|fi|for|in|do|done|while|until|case|esac|select|function|local|readonly|export|unset|return|exit|trap|set|shopt|source|exec|break|continue|shift)\b/g, '<span class="hl-kw">$1</span>')
+        .replace(/(\s)(--?[A-Za-z0-9][A-Za-z0-9-]*)/g, '$1<span class="hl-flag">$2</span>');
+
+      return body + comment;
+    }).join("\n");
+  }
+
+  var toastEl = null, toastTimer = 0;
+  function showToast(msg) {
+    if (!toastEl) {
+      toastEl = DOC.createElement("div");
+      toastEl.className = "sf-toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      DOC.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-show"); }, 2200);
+  }
+
+  function copyText(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast("Đã sao chép " + (label || "lệnh") + "!");
+      }, function () { fallbackCopy(text, label); });
+    } else {
+      fallbackCopy(text, label);
+    }
+  }
+  function fallbackCopy(text, label) {
+    var ta = DOC.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    DOC.body.appendChild(ta);
+    ta.select();
+    try { DOC.execCommand("copy"); showToast("Đã sao chép " + (label || "lệnh") + "!"); } catch (e) {}
+    ta.remove();
+  }
+
+  function bootArchive() {
+    var root = DOC.querySelector("[data-archive]");
+    if (!root) return;
+
+    var CATS = window.SHELL_CATEGORIES || [];
+    var COMMANDS = (window.SHELL_COMMANDS_PART1 || []).concat(window.SHELL_COMMANDS_PART2 || []);
+    var TEMPLATES = window.SHELL_TEMPLATES || [];
+
+    var catMap = {};
+    CATS.forEach(function (c) { catMap[c.id] = c; });
+    var cmdMap = {};
+    COMMANDS.forEach(function (item) {
+      cmdMap[item.id] = item;
+      item._search = normVN(
+        item.cmd + " " + item.short + " " + item.explain + " " + item.syntax + " " +
+        (item.shell || "") + " " + ((catMap[item.cat] && catMap[item.cat].name) || "") + " " +
+        (item.flags || []).map(function (f) { return f[0] + " " + f[1]; }).join(" ")
+      );
+    });
+
+    /* Hydrate dynamic command counters across page */
+    Array.prototype.forEach.call(DOC.querySelectorAll("[data-total-cmds]"), function (el) {
+      el.textContent = String(COMMANDS.length);
+      if (el.hasAttribute("data-count")) el.setAttribute("data-count", String(COMMANDS.length));
+    });
+
+    var searchInput = root.querySelector("[data-archive-search]");
+    var clearBtn = root.querySelector("[data-archive-clear]");
+    var catRail = root.querySelector("[data-archive-cats]");
+    var lvlBtns = Array.prototype.slice.call(root.querySelectorAll("[data-lvl]"));
+    var modeBtns = Array.prototype.slice.call(root.querySelectorAll("[data-archive-mode]"));
+    var statLine = root.querySelector("[data-archive-stat]");
+    var cmdGrid = root.querySelector("[data-cmd-grid]");
+    var moreWrap = root.querySelector("[data-archive-more-wrap]");
+    var moreBtn = root.querySelector("[data-archive-more]");
+    var tplGrid = root.querySelector("[data-tpl-grid]");
+    var cmdControls = root.querySelector("[data-cmd-controls]");
+    var modal = DOC.querySelector("#cmd-modal");
+    var modalBody = modal && modal.querySelector("[data-cmd-modal-body]");
+
+    var state = {
+      mode: "commands",
+      cat: "all",
+      lvl: "all",
+      query: "",
+      expanded: false
+    };
+    var INITIAL_LIMIT = 18;
+
+    /* Render category pills with exact item counts */
+    function renderCatRail() {
+      var counts = {};
+      COMMANDS.forEach(function (c) { counts[c.cat] = (counts[c.cat] || 0) + 1; });
+      var html = '<button type="button" class="cat-pill" data-cat="all" aria-pressed="' + (state.cat === "all") + '"><span class="cat-dot" style="--cat-col:#c9a961"></span>Tất cả <span class="cat-count">' + COMMANDS.length + "</span></button>";
+      CATS.forEach(function (cat) {
+        var cnt = counts[cat.id] || 0;
+        if (!cnt) return;
+        html += '<button type="button" class="cat-pill" data-cat="' + esc(cat.id) + '" aria-pressed="' + (state.cat === cat.id) + '"><span class="cat-dot" style="--cat-col:' + esc(cat.color) + '"></span>' + esc(cat.name) + ' <span class="cat-count">' + cnt + "</span></button>";
+      });
+      catRail.innerHTML = html;
+    }
+
+    function filterCommands() {
+      var q = normVN(state.query.trim());
+      var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      return COMMANDS.filter(function (item) {
+        if (state.cat !== "all" && item.cat !== state.cat) return false;
+        if (state.lvl === "danger" && !item.danger) return false;
+        if (state.lvl !== "all" && state.lvl !== "danger" && item.level !== state.lvl) return false;
+        if (tokens.length) {
+          for (var i = 0; i < tokens.length; i++) {
+            if (item._search.indexOf(tokens[i]) === -1) return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function renderCard(item) {
+      var cat = catMap[item.cat] || { name: item.cat, color: "#c9a961" };
+      var badgeCls = item.level === "core" ? "cmd-badge cmd-badge--core" : "cmd-badge";
+      var warnBadge = item.danger ? '<span class="cmd-badge cmd-badge--warn">Cẩn trọng</span>' : "";
+      var flagChips = (item.flags || []).slice(0, 3).map(function (f) {
+        return '<span class="cmd-flag-chip">' + esc(f[0].split(" ")[0]) + "</span>";
+      }).join("");
+      return (
+        '<article class="cmd-card" style="--cat-col:' + esc(cat.color) + '" data-cmd-id="' + esc(item.id) + '" tabindex="0" role="button" aria-label="Xem chi tiết lệnh ' + esc(item.cmd) + '">' +
+          '<div class="cmd-card-top">' +
+            '<span class="cmd-cat-tag"><span class="cat-dot" style="--cat-col:' + esc(cat.color) + '"></span>' + esc(cat.name) + "</span>" +
+            '<span class="cmd-badges">' + warnBadge + '<span class="' + badgeCls + '">' + esc(LEVEL_LABELS[item.level] || item.level) + "</span></span>" +
+          "</div>" +
+          '<div class="cmd-name-row">' +
+            '<h3 class="cmd-name">' + esc(item.cmd) + "</h3>" +
+            '<span class="cmd-shell-tag">' + esc(item.shell) + "</span>" +
+          "</div>" +
+          '<p class="cmd-desc">' + esc(item.short) + "</p>" +
+          '<div class="cmd-syntax-box">' +
+            '<code class="cmd-syntax-code">' + esc(item.syntax) + "</code>" +
+            '<button type="button" class="cmd-copy-mini" data-copy-syntax="' + esc(item.id) + '" aria-label="Sao chép cú pháp">Copy</button>' +
+          "</div>" +
+          '<div class="cmd-card-foot">' +
+            '<div class="cmd-flags-preview">' + flagChips + "</div>" +
+            '<span class="cmd-open-hint">Chi tiết →</span>' +
+          "</div>" +
+        "</article>"
+      );
+    }
+
+    function renderCommands() {
+      var list = filterCommands();
+      var isFiltered = state.cat !== "all" || state.lvl !== "all" || state.query.trim() !== "";
+      var limit = (state.expanded || isFiltered) ? list.length : Math.min(INITIAL_LIMIT, list.length);
+      var visible = list.slice(0, limit);
+
+      if (statLine) {
+        statLine.innerHTML = "Hiển thị <strong>" + visible.length + "</strong> / <strong>" + list.length + "</strong> lệnh Ubuntu .sh" + (list.length < COMMANDS.length ? " (tổng " + COMMANDS.length + ")" : "");
+      }
+
+      if (!list.length) {
+        cmdGrid.innerHTML =
+          '<div class="archive-empty">' +
+            "<h3>Không tìm thấy lệnh khớp từ khóa.</h3>" +
+            "<p>Thử tìm theo tên lệnh ngắn (vd: <code>grep</code>, <code>chmod</code>, <code>cron</code>, <code>tar</code>, <code>pipe</code>) hoặc xóa bộ lọc hiện tại.</p>" +
+            '<button type="button" class="button button-gold" data-reset-filters>Hiển thị toàn bộ ' + COMMANDS.length + " lệnh</button>" +
+          "</div>";
+        moreWrap.hidden = true;
+        return;
+      }
+
+      cmdGrid.innerHTML = visible.map(renderCard).join("");
+      if (!isFiltered && !state.expanded && list.length > INITIAL_LIMIT) {
+        moreWrap.hidden = false;
+        moreBtn.textContent = "Xem toàn bộ " + list.length + " lệnh Ubuntu .sh ↓";
+      } else {
+        moreWrap.hidden = true;
+      }
+    }
+
+    function renderTemplates() {
+      tplGrid.innerHTML = TEMPLATES.map(function (tpl) {
+        var tags = tpl.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+        return (
+          '<article class="tpl-card">' +
+            '<div class="tpl-head">' +
+              "<div>" +
+                '<p class="tpl-kicker">' + esc(tpl.kicker) + "</p>" +
+                '<h3 class="tpl-title">' + esc(tpl.title) + "</h3>" +
+              "</div>" +
+            "</div>" +
+            '<p class="tpl-desc">' + esc(tpl.desc) + "</p>" +
+            '<div class="tpl-code-wrap">' +
+              '<div class="tpl-code-bar">' +
+                "<span>" + esc(tpl.filename) + "</span>" +
+                '<div class="tpl-code-actions">' +
+                  '<button type="button" class="cmd-copy-mini" data-copy-tpl="' + esc(tpl.id) + '">Copy .sh</button>' +
+                  '<button type="button" class="cmd-copy-mini" data-dl-tpl="' + esc(tpl.id) + '">Tải file</button>' +
+                "</div>" +
+              "</div>" +
+              '<pre class="tpl-pre"><code>' + highlightBash(tpl.code) + "</code></pre>" +
+            "</div>" +
+            '<ul class="tpl-notes">' + tags + "</ul>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function openCommandModal(id) {
+      var item = cmdMap[id];
+      if (!item || !modal || !modalBody) return;
+      var cat = catMap[item.cat] || { name: item.cat, color: "#c9a961" };
+
+      var warnHtml = item.danger && item.warn
+        ? '<div class="cmd-modal-warn"><strong>⚠ Lưu ý an toàn: </strong>' + esc(item.warn) + "</div>"
+        : "";
+
+      var flagsHtml = (item.flags || []).map(function (f) {
+        return "<tr><td>" + esc(f[0]) + "</td><td>" + esc(f[1]) + "</td></tr>";
+      }).join("");
+
+      var relHtml = (item.related || []).filter(function (rid) { return !!cmdMap[rid]; }).map(function (rid) {
+        return '<button type="button" class="cmd-rel-btn" data-open-rel="' + esc(rid) + '">' + esc(cmdMap[rid].cmd) + "</button>";
+      }).join("");
+
+      modalBody.innerHTML =
+        '<p class="cmd-modal-eyebrow"><span class="cat-dot" style="--cat-col:' + esc(cat.color) + '"></span>' + esc(cat.name) + " · " + esc(item.shell) + " · " + esc(LEVEL_LABELS[item.level] || item.level) + "</p>" +
+        '<h2 id="cmd-modal-title" class="cmd-modal-title">' + esc(item.cmd) + "</h2>" +
+        '<p class="cmd-modal-sub">' + esc(item.short) + "</p>" +
+        '<p class="cmd-modal-explain">' + esc(item.explain) + "</p>" +
+        warnHtml +
+        '<div class="cmd-modal-sec">' +
+          '<p class="cmd-modal-sec-title">Cú pháp chuẩn</p>' +
+          '<div class="cmd-modal-syntax"><code>' + esc(item.syntax) + '</code><button type="button" class="cmd-copy-mini" data-modal-copy="syntax">Copy</button></div>' +
+        "</div>" +
+        (flagsHtml ? (
+          '<div class="cmd-modal-sec">' +
+            '<p class="cmd-modal-sec-title">Các cờ &amp; tham số quan trọng</p>' +
+            '<table class="cmd-flags-table"><tbody>' + flagsHtml + "</tbody></table>" +
+          "</div>"
+        ) : "") +
+        '<div class="cmd-modal-sec">' +
+          '<p class="cmd-modal-sec-title">Ví dụ thực tế trong file .sh</p>' +
+          '<div class="tpl-code-wrap">' +
+            '<div class="tpl-code-bar"><span>example.sh</span><button type="button" class="cmd-copy-mini" data-modal-copy="example">Copy ví dụ</button></div>' +
+            '<pre class="tpl-pre"><code>' + highlightBash(item.example) + "</code></pre>" +
+          "</div>" +
+        "</div>" +
+        '<div class="cmd-modal-sec">' +
+          '<div class="cmd-modal-tip"><strong>Mẹo thực chiến Ubuntu .sh: </strong>' + esc(item.tip) + "</div>" +
+        "</div>" +
+        (relHtml ? (
+          '<div class="cmd-modal-sec">' +
+            '<p class="cmd-modal-sec-title">Lệnh liên quan thường đi cùng</p>' +
+            '<div class="cmd-related">' + relHtml + "</div>" +
+          "</div>"
+        ) : "");
+
+      modal.dataset.currentId = item.id;
+      modal.querySelector(".cmd-modal-scroll").scrollTop = 0;
+      if (!modal.open) modal.showModal();
+    }
+
+    function closeModal(dlg) {
+      if (!dlg || !dlg.open || dlg.classList.contains("is-closing")) return;
+      dlg.classList.add("is-closing");
+      var done = function () { dlg.removeEventListener("animationend", onEnd); dlg.classList.remove("is-closing"); if (dlg.open) dlg.close(); };
+      var onEnd = function (e) { if (e.target === dlg) done(); };
+      dlg.addEventListener("animationend", onEnd);
+      setTimeout(done, 320);
+    }
+
+    /* Switch between Commands Encyclopedia and 6 Full .sh Blueprints */
+    function setMode(mode) {
+      state.mode = mode;
+      modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-archive-mode") === mode)); });
+      var isCmd = mode === "commands";
+      if (cmdControls) cmdControls.hidden = !isCmd;
+      cmdGrid.hidden = !isCmd;
+      if (moreWrap) moreWrap.hidden = !isCmd || state.expanded;
+      tplGrid.hidden = isCmd;
+      if (isCmd) renderCommands();
+    }
+
+    /* Event bindings */
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value;
+        if (clearBtn) clearBtn.classList.toggle("is-visible", state.query.length > 0);
+        if (state.mode !== "commands") setMode("commands");
+        renderCommands();
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        searchInput.value = "";
+        state.query = "";
+        clearBtn.classList.remove("is-visible");
+        renderCommands();
+        searchInput.focus();
+      });
+    }
+    DOC.addEventListener("keydown", function (e) {
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var tag = (DOC.activeElement && DOC.activeElement.tagName) || "";
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && !(modal && modal.open)) {
+          e.preventDefault();
+          if (searchInput) {
+            searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            searchInput.focus();
+          }
+        }
+      }
+    });
+
+    catRail.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.cat = btn.getAttribute("data-cat");
+      renderCatRail();
+      renderCommands();
+    });
+
+    lvlBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.lvl = btn.getAttribute("data-lvl");
+        lvlBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+        renderCommands();
+      });
+    });
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { setMode(btn.getAttribute("data-archive-mode")); });
+    });
+
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        state.expanded = true;
+        renderCommands();
+      });
+    }
+
+    cmdGrid.addEventListener("click", function (e) {
+      var resetBtn = e.target.closest("[data-reset-filters]");
+      if (resetBtn) {
+        state.cat = "all"; state.lvl = "all"; state.query = "";
+        if (searchInput) searchInput.value = "";
+        if (clearBtn) clearBtn.classList.remove("is-visible");
+        lvlBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lvl") === "all")); });
+        renderCatRail();
+        renderCommands();
+        return;
+      }
+      var copyBtn = e.target.closest("[data-copy-syntax]");
+      if (copyBtn) {
+        e.stopPropagation();
+        var item = cmdMap[copyBtn.getAttribute("data-copy-syntax")];
+        if (item) {
+          copyText(item.syntax, item.cmd);
+          copyBtn.classList.add("is-copied");
+          copyBtn.textContent = "✓";
+          setTimeout(function () { copyBtn.classList.remove("is-copied"); copyBtn.textContent = "Copy"; }, 1400);
+        }
+        return;
+      }
+      var card = e.target.closest("[data-cmd-id]");
+      if (card) openCommandModal(card.getAttribute("data-cmd-id"));
+    });
+
+    cmdGrid.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        var card = e.target.closest("[data-cmd-id]");
+        if (card && !e.target.closest("button")) {
+          e.preventDefault();
+          openCommandModal(card.getAttribute("data-cmd-id"));
+        }
+      }
+    });
+
+    tplGrid.addEventListener("click", function (e) {
+      var cp = e.target.closest("[data-copy-tpl]");
+      if (cp) {
+        var t = TEMPLATES.filter(function (x) { return x.id === cp.getAttribute("data-copy-tpl"); })[0];
+        if (t) copyText(t.code, t.filename);
+        return;
+      }
+      var dl = e.target.closest("[data-dl-tpl]");
+      if (dl) {
+        var t2 = TEMPLATES.filter(function (x) { return x.id === dl.getAttribute("data-dl-tpl"); })[0];
+        if (t2) downloadBlob(t2.code + "\n", t2.filename);
+      }
+    });
+
+    if (modal) {
+      modal.addEventListener("click", function (e) {
+        if (e.target.closest("[data-close]") || e.target === modal) { closeModal(modal); return; }
+        var rel = e.target.closest("[data-open-rel]");
+        if (rel) { openCommandModal(rel.getAttribute("data-open-rel")); return; }
+        var mc = e.target.closest("[data-modal-copy]");
+        if (mc) {
+          var item = cmdMap[modal.dataset.currentId];
+          if (item) {
+            var kind = mc.getAttribute("data-modal-copy");
+            copyText(kind === "example" ? item.example : item.syntax, kind === "example" ? "ví dụ .sh" : item.cmd);
+          }
+        }
+      });
+      modal.addEventListener("cancel", function (e) { e.preventDefault(); closeModal(modal); });
+    }
+
+    /* Generate & download full executable offline Ubuntu .sh cheat sheet */
+    function downloadBlob(content, filename) {
+      var blob = new Blob([content], { type: "text/x-shellscript;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = DOC.createElement("a");
+      a.href = url; a.download = filename;
+      DOC.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      showToast("Đã tải xuống " + filename + "!");
+    }
+
+    function buildOfflineCheatSheet() {
+      var out = [
+        "#!/usr/bin/env bash",
+        "# ============================================================================",
+        "# SHELLFOLIO — BỘ TRA CỨU LỆNH SCRIPT UBUNTU (.SH) OFFLINE",
+        "# Chạy file này trực tiếp bằng: chmod +x shellfolio-ubuntu-cheatsheet.sh && ./shellfolio-ubuntu-cheatsheet.sh [tu_khoa]",
+        "# ============================================================================",
+        "set -euo pipefail",
+        "",
+        "QUERY=\"${1:-}\"",
+        "print_cheatsheet() {",
+        "cat <<'SHELLFOLIO_EOF'"
+      ];
+      CATS.forEach(function (cat) {
+        var group = COMMANDS.filter(function (c) { return c.cat === cat.id; });
+        if (!group.length) return;
+        out.push("");
+        out.push("====================================================================");
+        out.push("  " + cat.name.toUpperCase() + " (" + group.length + " lệnh)");
+        out.push("====================================================================");
+        group.forEach(function (c) {
+          out.push("  " + c.cmd);
+          out.push("    Mô tả   : " + c.short);
+          out.push("    Cú pháp : " + c.syntax);
+          out.push("    Mẹo .sh : " + c.tip);
+          out.push("");
+        });
+      });
+      out.push("SHELLFOLIO_EOF");
+      out.push("}");
+      out.push("");
+      out.push("if [[ -n \"$QUERY\" ]]; then");
+      out.push("  print_cheatsheet | grep -i -C 2 -- \"$QUERY\" || echo \"Không tìm thấy: $QUERY\"");
+      out.push("else");
+      out.push("  print_cheatsheet | less -R || true");
+      out.push("fi");
+      return out.join("\n") + "\n";
+    }
+
+    Array.prototype.forEach.call(DOC.querySelectorAll("[data-download-pack]"), function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        downloadBlob(buildOfflineCheatSheet(), "shellfolio-ubuntu-cheatsheet.sh");
+      });
+    });
+
+    /* Initial Render */
+    renderCatRail();
+    renderCommands();
+    renderTemplates();
+  }
+
+  DOC.readyState === "loading"
+    ? DOC.addEventListener("DOMContentLoaded", bootArchive)
+    : bootArchive();
+})();

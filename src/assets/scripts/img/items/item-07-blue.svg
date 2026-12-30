@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600">
+  <defs>
+    <radialGradient id="g07" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#1d56eb"/><stop offset="52%" stop-color="#0b246b"/><stop offset="100%" stop-color="#040814"/>
+    </radialGradient>
+    <linearGradient id="c07" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2760f2"/><stop offset="48%" stop-color="#1240c4"/><stop offset="100%" stop-color="#081b57"/>
+    </linearGradient>
+    <linearGradient id="fl07" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#040814" stop-opacity="0"/><stop offset="22%" stop-color="#050812" stop-opacity="0.88"/><stop offset="100%" stop-color="#04050a"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="600" fill="url(#g07)"/>
+  <rect y="438" width="840" height="162" fill="url(#fl07)"/>
+  <ellipse cx="420" cy="462" rx="245" ry="20" fill="#000" opacity="0.8"/>
+  <rect x="210" y="472" width="420" height="82" rx="26" fill="#1240c4" opacity="0.24"/>
+  <rect x="224" y="122" width="420" height="330" rx="34" fill="#061440"/>
+  <rect x="206" y="112" width="420" height="330" rx="34" fill="url(#c07)" stroke="#b8d0ff" stroke-opacity="0.54" stroke-width="2.5"/>
+  <rect x="238" y="144" width="356" height="224" rx="18" fill="#080c16" stroke="#85adff" stroke-opacity="0.26" stroke-width="1.5"/>
+  <circle cx="268" cy="176" r="6" fill="#4f88ff"/>
+  <text x="286" y="181" fill="#f5f2ea" fill-opacity="0.52" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="3">HTTP ENGINE · 1998</text>
+  <text x="264" y="264" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="76" font-weight="600">curl</text>
+  <text x="264" y="314" fill="#dcc590" font-family="ui-monospace, Menlo, monospace" font-size="20">$ curl -fsSL api/health</text>
+  <text x="264" y="346" fill="#f5f2ea" fill-opacity="0.55" font-family="-apple-system, Inter, sans-serif" font-size="15">Gọi REST API, tải file &amp; webhook</text>
+  <text x="594" y="408" text-anchor="end" fill="#d0e0ff" fill-opacity="0.76" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="3">ROYAL COBALT</text>
+</svg>

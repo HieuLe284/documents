@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600">
+  <defs>
+    <radialGradient id="g08" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#c2c4c8"/><stop offset="52%" stop-color="#4e5054"/><stop offset="100%" stop-color="#09090a"/>
+    </radialGradient>
+    <linearGradient id="c08" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8eaed"/><stop offset="48%" stop-color="#a7a9ad"/><stop offset="100%" stop-color="#45474b"/>
+    </linearGradient>
+    <linearGradient id="fl08" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#09090a" stop-opacity="0"/><stop offset="22%" stop-color="#080809" stop-opacity="0.88"/><stop offset="100%" stop-color="#050506"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="600" fill="url(#g08)"/>
+  <rect y="438" width="840" height="162" fill="url(#fl08)"/>
+  <ellipse cx="420" cy="462" rx="245" ry="20" fill="#000" opacity="0.78"/>
+  <rect x="210" y="472" width="420" height="82" rx="26" fill="#a7a9ad" opacity="0.18"/>
+  <rect x="224" y="122" width="420" height="330" rx="34" fill="#202124"/>
+  <rect x="206" y="112" width="420" height="330" rx="34" fill="url(#c08)" stroke="#ffffff" stroke-opacity="0.72" stroke-width="2.5"/>
+  <rect x="238" y="144" width="356" height="224" rx="18" fill="#101112" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="268" cy="176" r="6" fill="#c9a961"/>
+  <text x="286" y="181" fill="#f5f2ea" fill-opacity="0.52" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="3">GNU FINDUTILS · 1974</text>
+  <text x="264" y="264" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="76" font-weight="600">find</text>
+  <text x="264" y="314" fill="#dcc590" font-family="ui-monospace, Menlo, monospace" font-size="20">$ find . -name '*.sh'</text>
+  <text x="264" y="346" fill="#f5f2ea" fill-opacity="0.55" font-family="-apple-system, Inter, sans-serif" font-size="15">Quét cây thư mục theo tên, ngày &amp; quyền</text>
+  <text x="594" y="408" text-anchor="end" fill="#18191b" fill-opacity="0.74" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="3">PLATINUM SILVER</text>
+</svg>

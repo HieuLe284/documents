@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="781" viewBox="0 0 1400 781">
+  <defs>
+    <linearGradient id="wall3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5ae63"/>
+      <stop offset="55%" stop-color="#c38032"/>
+      <stop offset="100%" stop-color="#7c4814"/>
+    </linearGradient>
+    <linearGradient id="box3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f1c18"/>
+      <stop offset="100%" stop-color="#0b0a09"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="781" fill="url(#wall3)"/>
+  <polygon points="450,150 960,150 1330,781 730,781" fill="#180d04" fill-opacity="0.82"/>
+  <rect x="440" y="136" width="520" height="450" rx="34" fill="url(#box3)" stroke="#f6dfb4" stroke-opacity="0.45" stroke-width="3"/>
+  <text x="490" y="218" fill="#c9a961" font-family="-apple-system, Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="5">CARGO · ASYNC · LINUX KERNEL</text>
+  <text x="490" y="302" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="40" font-weight="700">cargo build --release</text>
+  <rect x="490" y="344" width="420" height="104" rx="16" fill="#14120f" stroke="#c9a961" stroke-opacity="0.35"/>
+  <text x="518" y="388" fill="#dcc590" font-family="ui-monospace, Menlo, monospace" font-size="22">async fn serve() -&gt; io::Result&lt;()&gt;</text>
+  <text x="518" y="426" fill="#9cd6a3" font-family="ui-monospace, Menlo, monospace" font-size="20">Finished release [optimized] in 0.42s</text>
+  <text x="490" y="528" fill="#f5f2ea" fill-opacity="0.72" font-family="Georgia, serif" font-style="italic" font-size="28">Linux 6.1 · WebAssembly · Edition 2024</text>
+</svg>

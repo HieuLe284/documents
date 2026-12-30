@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="lb2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#15263d"/>
+      <stop offset="60%" stop-color="#0d131d"/>
+      <stop offset="100%" stop-color="#090a0c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#lb2)"/>
+  <circle cx="120" cy="90" r="190" fill="#1240c4" opacity="0.22"/>
+  <rect x="44" y="48" width="552" height="290" rx="18" fill="#0b0c0e" stroke="#dcc590" stroke-opacity="0.28" stroke-width="1.5"/>
+  <text x="72" y="106" fill="#7eb8f5" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="600">$ bash -x backup-db.sh</text>
+  <text x="72" y="148" fill="#f5f2ea" fill-opacity="0.72" font-family="ui-monospace, Menlo, monospace" font-size="17">+ DATE=2026-12-29</text>
+  <text x="72" y="186" fill="#f5f2ea" fill-opacity="0.72" font-family="ui-monospace, Menlo, monospace" font-size="17">+ tar -czf /var/backups/app.tgz /srv</text>
+  <text x="72" y="224" fill="#f5f2ea" fill-opacity="0.72" font-family="ui-monospace, Menlo, monospace" font-size="17">+ sha256sum /var/backups/app.tgz</text>
+  <text x="72" y="264" fill="#9ad19c" font-family="ui-monospace, Menlo, monospace" font-size="17">+ find /var/backups -mtime +14 -delete</text>
+  <text x="72" y="304" fill="#c9a961" font-family="ui-monospace, Menlo, monospace" font-size="17">✓ Verified &amp; rotated cleanly</text>
+</svg>

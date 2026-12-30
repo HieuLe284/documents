@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600">
+  <defs>
+    <radialGradient id="g14" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#5d6066"/><stop offset="52%" stop-color="#222428"/><stop offset="100%" stop-color="#070708"/>
+    </radialGradient>
+    <linearGradient id="c14" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#606369"/><stop offset="48%" stop-color="#343638"/><stop offset="100%" stop-color="#141517"/>
+    </linearGradient>
+    <linearGradient id="fl14" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070708" stop-opacity="0"/><stop offset="22%" stop-color="#060607" stop-opacity="0.9"/><stop offset="100%" stop-color="#040405"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="600" fill="url(#g14)"/>
+  <rect y="438" width="840" height="162" fill="url(#fl14)"/>
+  <ellipse cx="420" cy="462" rx="245" ry="20" fill="#000" opacity="0.84"/>
+  <rect x="210" y="472" width="420" height="82" rx="26" fill="#5a5d63" opacity="0.18"/>
+  <rect x="224" y="122" width="420" height="330" rx="34" fill="#111214"/>
+  <rect x="206" y="112" width="420" height="330" rx="34" fill="url(#c14)" stroke="#c9a961" stroke-opacity="0.42" stroke-width="2.5"/>
+  <rect x="238" y="144" width="356" height="224" rx="18" fill="#0a0b0c" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+  <circle cx="268" cy="176" r="6" fill="#c9a961"/>
+  <text x="286" y="181" fill="#f5f2ea" fill-opacity="0.52" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="3">VIXIE CRON · 1975</text>
+  <text x="264" y="258" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="60" font-weight="600">crontab</text>
+  <text x="264" y="314" fill="#dcc590" font-family="ui-monospace, Menlo, monospace" font-size="20">$ 0 3 * * * backup.sh</text>
+  <text x="264" y="346" fill="#f5f2ea" fill-opacity="0.55" font-family="-apple-system, Inter, sans-serif" font-size="15">Lập lịch chạy tự động định kỳ</text>
+  <text x="594" y="408" text-anchor="end" fill="#dcc590" fill-opacity="0.65" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="3">GUNMETAL DARK</text>
+</svg>

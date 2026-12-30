@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 48" width="182" height="48" role="img" aria-label="Tải bộ Cheat Sheet Ubuntu .sh">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171614"/>
+      <stop offset="100%" stop-color="#0a0a09"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5cf9b"/>
+      <stop offset="100%" stop-color="#c9a961"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="180.5" height="46.5" rx="10" fill="url(#bg)" stroke="#c9a961" stroke-opacity="0.48" stroke-width="1.2"/>
+  <rect x="11" y="10" width="28" height="28" rx="7" fill="#1d1a14" stroke="#c9a961" stroke-opacity="0.35"/>
+  <path d="M18.5 19.5 L23.5 23.5 L18.5 27.5" fill="none" stroke="url(#gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="25.5" y1="27.5" x2="32" y2="27.5" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+  <text x="48" y="19" fill="#c9a961" font-family="-apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="8.2" font-weight="600" letter-spacing="1.1">TẢI SCRIPT OFFLINE</text>
+  <text x="48" y="34.5" fill="#f5f2ea" font-family="-apple-system, BlinkMacSystemFont, Inter, Arial, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.2">Ubuntu .sh Pack</text>
+</svg>

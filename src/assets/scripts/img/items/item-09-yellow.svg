@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600">
+  <defs>
+    <radialGradient id="g09" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#e5b10e"/><stop offset="52%" stop-color="#694c03"/><stop offset="100%" stop-color="#0a0803"/>
+    </radialGradient>
+    <linearGradient id="c09" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5c633"/><stop offset="48%" stop-color="#d7a205"/><stop offset="100%" stop-color="#5c4202"/>
+    </linearGradient>
+    <linearGradient id="fl09" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a0803" stop-opacity="0"/><stop offset="22%" stop-color="#080703" stop-opacity="0.88"/><stop offset="100%" stop-color="#050504"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="600" fill="url(#g09)"/>
+  <rect y="438" width="840" height="162" fill="url(#fl09)"/>
+  <ellipse cx="420" cy="462" rx="245" ry="20" fill="#000" opacity="0.78"/>
+  <rect x="210" y="472" width="420" height="82" rx="26" fill="#d7a205" opacity="0.20"/>
+  <rect x="224" y="122" width="420" height="330" rx="34" fill="#2e2002"/>
+  <rect x="206" y="112" width="420" height="330" rx="34" fill="url(#c09)" stroke="#ffefb5" stroke-opacity="0.65" stroke-width="2.5"/>
+  <rect x="238" y="144" width="356" height="224" rx="18" fill="#100f0b" stroke="#f0c850" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="268" cy="176" r="6" fill="#f5c633"/>
+  <text x="286" y="181" fill="#f5f2ea" fill-opacity="0.52" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="3">DELTA SYNC · 1996</text>
+  <text x="264" y="262" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="70" font-weight="600">rsync</text>
+  <text x="264" y="314" fill="#f3c94c" font-family="ui-monospace, Menlo, monospace" font-size="20">$ rsync -avz --delete</text>
+  <text x="264" y="346" fill="#f5f2ea" fill-opacity="0.55" font-family="-apple-system, Inter, sans-serif" font-size="15">Đồng bộ chỉ phần thay đổi qua SSH</text>
+  <text x="594" y="408" text-anchor="end" fill="#1c1402" fill-opacity="0.78" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="3">GOLDEN AMBER</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="781" viewBox="0 0 1400 781">
+  <defs>
+    <linearGradient id="wall1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c61b24"/>
+      <stop offset="55%" stop-color="#9b0e15"/>
+      <stop offset="100%" stop-color="#60050a"/>
+    </linearGradient>
+    <linearGradient id="metal1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf5eb"/>
+      <stop offset="60%" stop-color="#ddd1bc"/>
+      <stop offset="100%" stop-color="#a8987e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="781" fill="url(#wall1)"/>
+  <polygon points="460,150 960,150 1320,781 740,781" fill="#0d0405" fill-opacity="0.84"/>
+  <rect x="440" y="135" width="520" height="445" rx="34" fill="url(#metal1)" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3"/>
+  <rect x="484" y="182" width="432" height="236" rx="18" fill="#141210" stroke="#7c6848" stroke-width="2"/>
+  <text x="518" y="246" fill="#c9a961" font-family="ui-monospace, Menlo, monospace" font-size="25" font-weight="600">// Graydon Hoare · 2006</text>
+  <text x="518" y="294" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="23">fn elevator_safe() -&gt; ! {</text>
+  <text x="518" y="340" fill="#d9ceba" font-family="ui-monospace, Menlo, monospace" font-size="22">  loop { check_memory(); }</text>
+  <text x="518" y="386" fill="#c9a961" font-family="ui-monospace, Menlo, monospace" font-size="22">}</text>
+  <circle cx="534" cy="498" r="36" fill="#b5161a"/>
+  <text x="534" y="507" text-anchor="middle" fill="#faf5eb" font-family="Georgia, serif" font-size="30" font-weight="600">06</text>
+  <text x="598" y="488" fill="#2a2117" font-family="-apple-system, Inter, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="4">MOZILLA RESEARCH</text>
+  <text x="598" y="522" fill="#4f402e" font-family="Georgia, serif" font-style="italic" font-size="28">21 tầng cầu thang &amp; Rust</text>
+</svg>

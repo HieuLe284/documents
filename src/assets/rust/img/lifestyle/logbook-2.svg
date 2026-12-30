@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="390" viewBox="0 0 600 390">
+  <defs>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#192847"/>
+      <stop offset="100%" stop-color="#080b12"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="390" fill="url(#g2)"/>
+  <rect x="34" y="34" width="532" height="322" rx="22" fill="#0d111a" stroke="#578cff" stroke-opacity="0.36" stroke-width="2"/>
+  <text x="64" y="96" fill="#8bb4ff" font-family="ui-monospace, Menlo, monospace" font-size="20" font-weight="600">$ cargo test --release</text>
+  <text x="64" y="142" fill="#9cd6a3" font-family="ui-monospace, Menlo, monospace" font-size="18">running 42 tests ... ok</text>
+  <text x="64" y="182" fill="#9cd6a3" font-family="ui-monospace, Menlo, monospace" font-size="18">test result: ok. 42 passed; 0 failed</text>
+  <text x="64" y="232" fill="#dcc590" font-family="ui-monospace, Menlo, monospace" font-size="18">Doc-tests rustfolio: 12 passed</text>
+</svg>

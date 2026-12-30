@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="0 0 840 600">
+  <defs>
+    <radialGradient id="g11" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#b5141c"/><stop offset="52%" stop-color="#47070a"/><stop offset="100%" stop-color="#090304"/>
+    </radialGradient>
+    <linearGradient id="c11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c41922"/><stop offset="48%" stop-color="#9b1015"/><stop offset="100%" stop-color="#3d0508"/>
+    </linearGradient>
+    <linearGradient id="fl11" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090304" stop-opacity="0"/><stop offset="22%" stop-color="#070304" stop-opacity="0.88"/><stop offset="100%" stop-color="#050304"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="600" fill="url(#g11)"/>
+  <rect y="438" width="840" height="162" fill="url(#fl11)"/>
+  <ellipse cx="420" cy="462" rx="245" ry="20" fill="#000" opacity="0.8"/>
+  <rect x="210" y="472" width="420" height="82" rx="26" fill="#9b1015" opacity="0.22"/>
+  <rect x="224" y="122" width="420" height="330" rx="34" fill="#260406"/>
+  <rect x="206" y="112" width="420" height="330" rx="34" fill="url(#c11)" stroke="#ffb8bc" stroke-opacity="0.45" stroke-width="2.5"/>
+  <rect x="238" y="144" width="356" height="224" rx="18" fill="#100809" stroke="#e58c90" stroke-opacity="0.24" stroke-width="1.5"/>
+  <circle cx="268" cy="176" r="6" fill="#e03039"/>
+  <text x="286" y="181" fill="#f5f2ea" fill-opacity="0.52" font-family="-apple-system, Inter, sans-serif" font-size="13" font-weight="600" letter-spacing="3">GNU ARCHIVE · 1979</text>
+  <text x="264" y="264" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="78" font-weight="600">tar</text>
+  <text x="264" y="314" fill="#f2d497" font-family="ui-monospace, Menlo, monospace" font-size="20">$ tar -czvf backup.tgz</text>
+  <text x="264" y="346" fill="#f5f2ea" fill-opacity="0.55" font-family="-apple-system, Inter, sans-serif" font-size="15">Đóng gói &amp; nén thư mục bảo toàn quyền</text>
+  <text x="594" y="408" text-anchor="end" fill="#ffd8da" fill-opacity="0.72" font-family="-apple-system, Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="3">RUBY ARCHIVE</text>
+</svg>

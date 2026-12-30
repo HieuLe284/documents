@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="781" viewBox="0 0 1400 781">
+  <defs>
+    <linearGradient id="st3bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2cea2"/>
+      <stop offset="52%" stop-color="#e09852"/>
+      <stop offset="100%" stop-color="#b05e1c"/>
+    </linearGradient>
+    <linearGradient id="st3obj" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7c831"/>
+      <stop offset="52%" stop-color="#d79b08"/>
+      <stop offset="100%" stop-color="#7c5204"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="781" fill="url(#st3bg)"/>
+  <!-- Diagonal architectural light beams -->
+  <polygon points="0,0 420,0 920,781 500,781" fill="#fff4df" opacity="0.14"/>
+  <polygon points="780,0 1040,0 1400,540 1400,781 1240,781" fill="#fff4df" opacity="0.11"/>
+  <!-- Razor-sharp solid black diagonal cast shadow -->
+  <polygon points="462,616 968,616 620,781 160,781" fill="#0a0603"/>
+  <!-- Golden-Amber Production Strict-Mode Monolith -->
+  <rect x="464" y="138" width="510" height="478" rx="34" fill="#3a2503"/>
+  <rect x="440" y="124" width="510" height="478" rx="34" fill="url(#st3obj)" stroke="#fff0c4" stroke-opacity="0.65" stroke-width="3"/>
+  <rect x="484" y="170" width="422" height="254" rx="18" fill="#120e07" stroke="#f0c869" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="518" y="236" fill="#f0c869" font-family="ui-monospace, Menlo, monospace" font-size="27" font-weight="600">set -euo pipefail</text>
+  <text x="518" y="288" fill="#f5f2ea" font-family="ui-monospace, Menlo, monospace" font-size="22">IFS=$'\n\t'</text>
+  <text x="518" y="336" fill="#e5d5b0" font-family="ui-monospace, Menlo, monospace" font-size="22">trap cleanup EXIT ERR</text>
+  <text x="518" y="384" fill="#9ad19c" font-family="ui-monospace, Menlo, monospace" font-size="22">shellcheck -S warning</text>
+  <text x="484" y="532" fill="#1a1204" font-family="Georgia, serif" font-style="italic" font-size="38">Strict Mode .sh</text>
+  <text x="906" y="532" text-anchor="end" fill="#2b1c06" font-family="-apple-system, Inter, sans-serif" font-size="16" font-weight="700" letter-spacing="4">UBUNTU · 2006–2026</text>
+</svg>

@@ -1,0 +1,55 @@
+{
+  "brand": {
+    "name": "Shellfolio",
+    "slug": "shellfolio",
+    "wordmark": "SHELLFOLIO",
+    "monogram": "S",
+    "handle": "@shellfolio.sh",
+    "email": "docs@shellfolio.sh",
+    "tagline": "Nghệ thuật tự động hóa Ubuntu bằng file .sh.",
+    "itemSingular": "lệnh .sh",
+    "itemPlural": "lệnh .sh",
+    "makerPlural": "nhóm lệnh",
+    "collectionNoun": "kho lệnh",
+    "firstTabLabel": "Kho lệnh"
+  },
+  "phoneHome": {
+    "greeting": "Ubuntu .sh",
+    "collectionLabel": "KHO LỆNH BASH",
+    "totalValue": "126 lệnh",
+    "statsSummary": ["12 nhóm", "6 mẫu .sh", "Ubuntu 24.04"],
+    "heroCardSlot": "hero",
+    "peekCardSlot": "yellow"
+  },
+  "hero": {
+    "plate03Raw": "assets/seq/plate-03.svg",
+    "plate01Raw": "assets/seq/plate-01.svg",
+    "plate02Raw": null,
+    "topExtendRatio": 0.075,
+    "shiftXRatio": 0.015,
+    "floorHorizonY": 0.77
+  },
+  "heroCards": [
+    { "slot": "hero",   "itemKey": "item-01-ivory",  "brand": "GNU PROJECT", "model": "bash",      "meta": "1989 · Ivory Studio · #!/bin/bash",  "price": "POSIX+", "paint": "#d9d2c0" },
+    { "slot": "red",    "itemKey": "item-05-red",    "brand": "STREAM EDIT", "model": "sed",       "meta": "1974 · Carmine Red · s/old/new/g",   "price": "POSIX",  "paint": "#b5161a" },
+    { "slot": "green",  "itemKey": "item-06-green",  "brand": "COREUTILS",   "model": "chmod",     "meta": "1971 · Racing Green · chmod +x",     "price": "POSIX",  "paint": "#1f6b3f" },
+    { "slot": "blue",   "itemKey": "item-07-blue",   "brand": "HTTP ENGINE", "model": "curl",      "meta": "1998 · Royal Cobalt · -fsSL",        "price": "NET",    "paint": "#1240c4" },
+    { "slot": "yellow", "itemKey": "item-09-yellow", "brand": "DELTA SYNC",  "model": "rsync",     "meta": "1996 · Canary Yellow · -avzP",       "price": "SYNC",   "paint": "#d7a205" },
+    { "slot": "silver", "itemKey": "item-08-silver", "brand": "FINDUTILS",   "model": "find",      "meta": "1974 · Brushed Silver · -type f",    "price": "POSIX",  "paint": "#a7a9ad" },
+    { "slot": "black",  "itemKey": "item-10-black",  "brand": "OPENSSH",     "model": "ssh",       "meta": "1995 · Obsidian Black · Ed25519",    "price": "SEC",    "paint": "#3c3c3c" },
+    { "slot": "tall",   "itemKey": "item-02-satin",  "brand": "SYSTEMD",     "model": "systemctl", "meta": "2010 · Satin Silver · Daemonctl",    "price": "UBUNTU", "paint": "#a9abae" }
+  ],
+  "slideshow": [
+    "item-07-blue",
+    "item-13-chrome",
+    "item-09-yellow",
+    "item-06-green",
+    "item-05-red",
+    "item-01-ivory"
+  ],
+  "stories": [
+    { "slug": "story-01", "source": "assets/img/stories/story-01.svg" },
+    { "slug": "story-02", "source": "assets/img/stories/story-02.svg" },
+    { "slug": "story-03", "source": "assets/img/stories/story-03.svg" }
+  ]
+}
