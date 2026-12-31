@@ -292,9 +292,12 @@ configure_target() {
             BRAND_CONFIG_FILE="$CONFIG_DIR/brand-scripts.config.json"
             ASSET_SRC_DIR="assets/scripts"
             EXTRA_REQUIRED_FILES=(
+                "assets/scripts/data/commands-part3.js"
                 "assets/scripts/img/apple/badge-download-sh.svg"
             )
-            EXTRA_JS_FILES=()
+            EXTRA_JS_FILES=(
+                "assets/scripts/data/commands-part3.js"
+            )
             ;;
         *)
             error "Dự án không hợp lệ: '$TARGET'"

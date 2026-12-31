@@ -8,7 +8,7 @@
     motionSystem: "Giảm chuyển động (cài đặt máy)",
     motionOn: "Bật lại chuyển động",
     motionOff: "Giảm chuyển động",
-    annual: ["126", "lệnh chuẩn", "Bao phủ đủ 12 nhóm từ cơ bản, vòng lặp, xử lý text đến systemd & mạng."],
+    annual: ["174", "lệnh chuẩn", "Bao phủ đủ 15 nhóm từ Terminal, Bash .sh, SSH, ổ đĩa/phần cứng, nhị phân đến systemd & mạng."],
     monthly: ["6", "mẫu production", "Khung script .sh thực chiến có trap dọn dẹp, flock, rsync và healthcheck."],
     lifetime: ["0", "bước cài đặt", "Mở trực tiếp trên trình duyệt hoặc tải file .sh offline dùng ngay trên Ubuntu."],
     pause: "Tạm dừng",

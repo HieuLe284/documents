@@ -11,7 +11,10 @@ window.SHELL_CATEGORIES = [
   { id: "network",   name: "Mạng, SSH & API",       color: "#1442b8" },
   { id: "archive",   name: "Nén & Mã hóa",          color: "#9b1015" },
   { id: "apt",       name: "Gói Ubuntu (APT)",      color: "#c8961e" },
-  { id: "debug",     name: "Debug & Thực thi",      color: "#c9a961" }
+  { id: "debug",     name: "Debug & Thực thi",      color: "#c9a961" },
+  { id: "terminal",  name: "Terminal & Phiên",      color: "#dcc590" },
+  { id: "hardware",  name: "Ổ đĩa & Phần cứng",     color: "#d15b38" },
+  { id: "binary",    name: "Nhị phân & Nâng cao",   color: "#6a9eff" }
 ];
 
 window.SHELL_COMMANDS_PART1 = [

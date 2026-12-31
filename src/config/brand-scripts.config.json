@@ -16,8 +16,8 @@
   "phoneHome": {
     "greeting": "Ubuntu .sh",
     "collectionLabel": "KHO LỆNH BASH",
-    "totalValue": "126 lệnh",
-    "statsSummary": ["12 nhóm", "6 mẫu .sh", "Ubuntu 24.04"],
+    "totalValue": "174 lệnh",
+    "statsSummary": ["15 nhóm", "6 mẫu .sh", "Ubuntu 24.04"],
     "heroCardSlot": "hero",
     "peekCardSlot": "yellow"
   },

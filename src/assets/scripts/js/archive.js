@@ -99,7 +99,9 @@
     if (!root) return;
 
     var CATS = window.SHELL_CATEGORIES || [];
-    var COMMANDS = (window.SHELL_COMMANDS_PART1 || []).concat(window.SHELL_COMMANDS_PART2 || []);
+    var COMMANDS = (window.SHELL_COMMANDS_PART1 || [])
+      .concat(window.SHELL_COMMANDS_PART2 || [])
+      .concat(window.SHELL_COMMANDS_PART3 || []);
     var TEMPLATES = window.SHELL_TEMPLATES || [];
 
     var catMap = {};
@@ -477,7 +479,7 @@
       var out = [
         "#!/usr/bin/env bash",
         "# ============================================================================",
-        "# SHELLFOLIO — BỘ TRA CỨU LỆNH SCRIPT UBUNTU (.SH) OFFLINE",
+        "# SHELLFOLIO — BỘ TRA CỨU LỆNH TERMINAL & SCRIPT UBUNTU (.SH) OFFLINE",
         "# Chạy file này trực tiếp bằng: chmod +x shellfolio-ubuntu-cheatsheet.sh && ./shellfolio-ubuntu-cheatsheet.sh [tu_khoa]",
         "# ============================================================================",
         "set -euo pipefail",

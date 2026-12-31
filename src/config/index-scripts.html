@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shellfolio · Toàn tập 126 lệnh Ubuntu .sh (Bash &amp; Shell Script)</title>
-  <meta name="description" content="Shellfolio tổng hợp đầy đủ 126 lệnh Ubuntu .sh, Bash 5.2, Pipe, Regex, AWK/SED, quyền hạn, tiến trình, systemd, Cron, SSH, rsync và 6 mẫu script production chuẩn thực chiến.">
+  <title>Shellfolio · Toàn tập 174 lệnh Ubuntu Terminal &amp; .sh (Bash &amp; Shell Script)</title>
+  <meta name="description" content="Shellfolio tổng hợp đầy đủ 174 lệnh Ubuntu Terminal &amp; .sh, Bash 5.2, phiên tmux/vim, Pipe, AWK/SED, SSH keys, ổ đĩa/phần cứng, nhị phân, systemd, Cron và 6 mẫu script production chuẩn thực chiến.">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="icon-192.svg">
@@ -54,7 +54,7 @@
     </defs>
   </svg>
 
-  <a class="skip-link" href="#archive">Nhảy thẳng tới kho 126 lệnh Ubuntu .sh</a>
+  <a class="skip-link" href="#archive">Nhảy thẳng tới kho 174 lệnh Ubuntu Terminal &amp; .sh</a>
 
   <!-- FIXED HEADER -->
   <header id="nav" class="site-header">
@@ -63,7 +63,7 @@
       SHELLFOLIO
     </a>
     <nav id="main-nav" class="site-nav" aria-label="Điều hướng chính">
-      <a href="#archive"><span class="nav-num">01</span>Kho 126 lệnh</a>
+      <a href="#archive"><span class="nav-num">01</span>Kho 174 lệnh</a>
       <a href="#garage"><span class="nav-num">02</span>Trình diễn</a>
       <a href="#stories"><span class="nav-num">03</span>Lịch sử Shell</a>
       <a href="#specbattle"><span class="nav-num">04</span>Spec Battle</a>
@@ -77,7 +77,7 @@
         <span class="nav-meta">Ubuntu 24.04 · GNU Bash 5.2 · Tiếng Việt</span>
       </div>
     </nav>
-    <a class="header-cta" href="#archive">Tra cứu<span class="cta-long"> 126 lệnh</span> <span aria-hidden="true">↗</span></a>
+    <a class="header-cta" href="#archive">Tra cứu<span class="cta-long"> 174 lệnh</span> <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Mở menu điều hướng">
       <span></span><span></span>
     </button>
@@ -110,16 +110,16 @@
 
           <div class="sig-collection" data-show="0.49,0.56,0.70,0.77" data-rise="18" data-blur="7">
             <p class="sig-eyebrow">TỪ SHEBANG, PIPE, AWK/SED ĐẾN SYSTEMD, RSYNC &amp; CRON</p>
-            <p class="sig-title"><span class="sig-line">Trọn bộ 126 lệnh,</span><span class="sig-line"><em>trong một kho tra cứu.</em></span></p>
+            <p class="sig-title"><span class="sig-line">Trọn bộ 174 lệnh,</span><span class="sig-line"><em>trong một kho tra cứu.</em></span></p>
           </div>
 
           <div class="sig-final">
             <div class="sig-final-inner" data-show="0.88,0.955" data-rise="22" data-blur="6">
               <p class="sig-eyebrow">ĐÂY LÀ SHELLFOLIO</p>
               <h1 class="sig-title">Toàn tập lệnh .sh Ubuntu, <em>chi tiết &amp; dễ hiểu.</em></h1>
-              <p class="sig-lead">Tổng hợp 12 nhóm lệnh viết file <code>.sh</code> trên Ubuntu từ cơ bản đến quản trị hệ thống, kèm bảng cờ hay dùng, cảnh báo an toàn và 6 mẫu script <code>.sh</code> chạy ngay trên production.</p>
+              <p class="sig-lead">Tổng hợp 15 nhóm lệnh Terminal &amp; viết file <code>.sh</code> trên Ubuntu từ phiên tương tác, SSH, ổ đĩa/phần cứng, nhị phân đến quản trị hệ thống, kèm bảng cờ hay dùng, cảnh báo an toàn và 6 mẫu script <code>.sh</code> chạy ngay trên production.</p>
               <div class="sig-status">
-                <a class="button button-gold" href="#archive">Mở kho 126 lệnh .sh <span aria-hidden="true">↓</span></a>
+                <a class="button button-gold" href="#archive">Mở kho 174 lệnh .sh <span aria-hidden="true">↓</span></a>
                 <span class="sig-meta">Ubuntu 24.04 · GNU Coreutils · Bash 5.2</span>
               </div>
             </div>
@@ -147,15 +147,15 @@
         <div>
           <p class="eyebrow reveal">TRIẾT LÝ BIÊN SOẠN</p>
           <h2 class="display reveal">Lệnh Linux rải rác, <em>nay gọn trong một chạm.</em></h2>
-          <p class="lead reveal">Quên mất cờ nào của <code>tar</code>, nhầm <code>-p</code> với <code>-P</code> giữa <code>ssh</code> và <code>scp</code>, quên bọc <code>"$VAR"</code> hay dính bẫy <code>$PATH</code> trong Cron — những lỗi nhỏ ấy từng khiến script sập âm thầm trên server. Shellfolio hệ thống hóa đủ 126 lệnh cốt lõi của Ubuntu <code>.sh</code> bằng tiếng Việt ngắn gọn, ví dụ thực chiến và mẹo tránh bẫy rõ ràng.</p>
+          <p class="lead reveal">Quên mất cờ nào của <code>tar</code>, nhầm <code>-p</code> với <code>-P</code> giữa <code>ssh</code> và <code>scp</code>, quên bọc <code>"$VAR"</code> hay dính bẫy <code>$PATH</code> trong Cron — những lỗi nhỏ ấy từng khiến script sập âm thầm trên server. Shellfolio hệ thống hóa đủ 174 lệnh cốt lõi của Terminal &amp; Ubuntu <code>.sh</code> bằng tiếng Việt ngắn gọn, ví dụ thực chiến và mẹo tránh bẫy rõ ràng.</p>
         </div>
         <ul class="figures" data-figures>
           <li class="figure" style="--fi:0">
-            <span class="figure-num" data-count="126" data-total-cmds>126</span>
-            <p class="figure-label">lệnh &amp; cú pháp Ubuntu .sh chuẩn<small>Bao phủ 12 nhóm từ cơ bản, vòng lặp, xử lý text đến systemd &amp; mạng</small></p>
+            <span class="figure-num" data-count="174" data-total-cmds>174</span>
+            <p class="figure-label">lệnh &amp; cú pháp Ubuntu Terminal &amp; .sh chuẩn<small>Bao phủ 15 nhóm từ Terminal, vòng lặp, xử lý text, SSH, ổ đĩa/phần cứng đến systemd</small></p>
           </li>
           <li class="figure" style="--fi:1">
-            <span class="figure-num" data-count="12">12</span>
+            <span class="figure-num" data-count="15">15</span>
             <p class="figure-label">nhóm chủ đề thực chiến server<small>Có bảng cờ quan trọng, cảnh báo lệnh nguy hiểm và lệnh liên quan</small></p>
           </li>
           <li class="figure" style="--fi:2">
@@ -166,8 +166,8 @@
       </div>
     </section>
 
-    <!-- SECTION 2: COMPLETE INTERACTIVE 126-COMMAND UBUNTU .SH ENCYCLOPEDIA -->
-    <section id="archive" class="chapter" data-archive aria-label="Bách khoa toàn thư 126 lệnh Ubuntu .sh">
+    <!-- SECTION 2: COMPLETE INTERACTIVE 174-COMMAND UBUNTU TERMINAL & .SH ENCYCLOPEDIA -->
+    <section id="archive" class="chapter" data-archive aria-label="Bách khoa toàn thư 174 lệnh Ubuntu Terminal &amp; .sh">
       <div class="section-meta">
         <span>01 / KHO TRA CỨU TOÀN TẬP</span>
         <span>TÌM KIẾM KHÔNG DẤU · LỌC MỨC ĐỘ · COPY 1 CHẠM.</span>
@@ -184,19 +184,19 @@
         <div class="archive-top-bar">
           <div class="archive-search-wrap" data-glint>
             <svg class="archive-search-ic" aria-hidden="true"><use href="#i-search"/></svg>
-            <input class="archive-search" type="search" data-archive-search placeholder="Tìm lệnh .sh hoặc tiếng Việt không dấu (vd: grep, awk, rsync, chmod, cron, systemd, pipe)..." autocomplete="off" spellcheck="false" aria-label="Tìm kiếm lệnh Ubuntu .sh">
+            <input class="archive-search" type="search" data-archive-search placeholder="Tìm lệnh hoặc tiếng Việt không dấu (vd: grep, tmux, ssh-keygen, dd, lsusb, hexdump, awk, rsync, systemd)..." autocomplete="off" spellcheck="false" aria-label="Tìm kiếm lệnh Ubuntu Terminal và .sh">
             <button class="archive-search-clear" type="button" data-archive-clear aria-label="Xóa từ khóa">×</button>
             <span class="archive-kbd" aria-hidden="true">/</span>
           </div>
 
           <div class="archive-mode-tabs" role="group" aria-label="Chế độ xem kho lệnh">
-            <button class="archive-mode-btn" type="button" data-archive-mode="commands" aria-pressed="true">Kho 126 lệnh .sh</button>
+            <button class="archive-mode-btn" type="button" data-archive-mode="commands" aria-pressed="true">Kho 174 lệnh .sh</button>
             <button class="archive-mode-btn" type="button" data-archive-mode="templates" aria-pressed="false">6 Mẫu script .sh chuẩn</button>
           </div>
         </div>
 
         <div data-cmd-controls>
-          <div class="archive-cats" data-archive-cats role="group" aria-label="Lọc theo 12 nhóm lệnh"></div>
+          <div class="archive-cats" data-archive-cats role="group" aria-label="Lọc theo 15 nhóm lệnh"></div>
 
           <div class="archive-subbar">
             <div class="archive-levels" role="group" aria-label="Lọc theo mức độ">
@@ -215,7 +215,7 @@
       <div class="cmd-grid" data-cmd-grid></div>
 
       <div class="archive-more-wrap" data-archive-more-wrap hidden>
-        <button class="button button-gold" type="button" data-archive-more>Xem toàn bộ 126 lệnh Ubuntu .sh ↓</button>
+        <button class="button button-gold" type="button" data-archive-more>Xem toàn bộ 174 lệnh Ubuntu .sh ↓</button>
       </div>
 
       <!-- 6 Complete Production .sh Blueprints -->
@@ -327,8 +327,8 @@
                     <div class="ios-tools"><span class="ios-pill ios-pill--ic"><svg><use href="#i-filter"/></svg></span><span class="ios-pill"><svg><use href="#i-eye"/></svg><svg><use href="#i-gear"/></svg></span></div>
                     <div class="ios-body">
                       <p class="ios-hello">Ubuntu .sh</p>
-                      <div><p class="ios-kicker">KHO LỆNH BASH</p><p class="ios-val">126 lệnh</p></div>
-                      <div class="ios-statbar"><span>12 nhóm</span><i>·</i><span>6 mẫu .sh</span><i>·</i><span>Ubuntu 24.04</span></div>
+                      <div><p class="ios-kicker">KHO LỆNH BASH</p><p class="ios-val">174 lệnh</p></div>
+                      <div class="ios-statbar"><span>15 nhóm</span><i>·</i><span>6 mẫu .sh</span><i>·</i><span>Ubuntu 24.04</span></div>
                       <div class="ios-actions"><span class="ios-pill ios-pill--ic"><svg><use href="#i-grid"/></svg></span><span class="ios-pill">⚑ Spec Battle</span></div>
                       <div class="ios-card">
                         <img src="assets/img/items/item-01-ivory.svg" alt="GNU Bash 5.2 flagship" loading="lazy">
@@ -390,7 +390,7 @@
                     <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
                     <div class="ios-body" style="gap:2.8cqw">
                       <div style="display:flex;justify-content:space-between;align-items:center">
-                        <div><p class="ios-h2" style="margin:0">Tổng kết</p><p class="ios-sub" style="margin:.4cqw 0 0">126 lệnh · 12 nhóm</p></div>
+                        <div><p class="ios-h2" style="margin:0">Tổng kết</p><p class="ios-sub" style="margin:.4cqw 0 0">174 lệnh · 15 nhóm</p></div>
                         <span class="ios-pill"><svg><use href="#i-eye"/></svg><svg><use href="#i-gear"/></svg></span>
                       </div>
                       <div class="ios-seg"><span>Thống kê</span><span class="is-on">Thẻ DevOps</span></div>
@@ -400,7 +400,7 @@
                           <div class="ios-mycard-head"><img src="favicon.svg" alt="">SHELLFOLIO</div>
                         </div>
                         <div class="ios-mycard-meta">
-                          <div class="ios-mycard-eyebrow">126 LỆNH · 12 NHÓM · 6 MẪU .SH</div>
+                          <div class="ios-mycard-eyebrow">174 LỆNH · 15 NHÓM · 6 MẪU .SH</div>
                           <div class="ios-mycard-title">Ubuntu Shell Kit</div>
                           <div class="ios-mycard-nums">
                             <div><b>5.2</b><span>BASH</span></div>
@@ -441,8 +441,8 @@
             </div>
             <div class="tour-texts" aria-live="polite">
               <div class="tour-text is-current">
-                <h3>Mọi lệnh .sh Ubuntu trong tầm mắt.</h3>
-                <p>126 mục tra cứu được chia thành 12 nhóm rõ ràng từ cấu trúc <code>.sh</code>, biến, điều khiển, pipe, xử lý văn bản, phân quyền cho tới <code>systemctl</code>, <code>crontab</code>, <code>ssh</code> và <code>apt</code>.</p>
+                <h3>Mọi lệnh Terminal &amp; .sh Ubuntu trong tầm mắt.</h3>
+                <p>174 mục tra cứu được chia thành 15 nhóm rõ ràng từ Terminal tương tác, cấu trúc <code>.sh</code>, biến, pipe, xử lý văn bản, phân quyền, ổ đĩa/phần cứng, nhị phân cho tới <code>systemctl</code>, <code>ssh</code> và <code>apt</code>.</p>
               </div>
               <div class="tour-text">
                 <h3>Đi thẳng vào cờ hay dùng &amp; ví dụ chạy được.</h3>
@@ -450,10 +450,10 @@
               </div>
               <div class="tour-text">
                 <h3>Chạy tra cứu ngay cả trong Terminal offline.</h3>
-                <p>Copy ngay 6 mẫu tệp <code>.sh</code> chuẩn production hoặc xuất trọn bộ 126 lệnh thành chính một file thực thi <code>shellfolio-ubuntu-cheatsheet.sh</code> để tìm bằng dòng lệnh trên máy chủ không có mạng.</p>
+                <p>Copy ngay 6 mẫu tệp <code>.sh</code> chuẩn production hoặc xuất trọn bộ 174 lệnh thành chính một file thực thi <code>shellfolio-ubuntu-cheatsheet.sh</code> để tìm bằng dòng lệnh trên máy chủ không có mạng.</p>
               </div>
             </div>
-            <a class="text-link" href="#archive">Mở ngay kho 126 lệnh <span aria-hidden="true">↑</span></a>
+            <a class="text-link" href="#archive">Mở ngay kho 174 lệnh <span aria-hidden="true">↑</span></a>
           </div>
         </div>
       </div>
@@ -733,9 +733,9 @@
 
         <div class="sb-lib">
           <p class="eyebrow">BỘ TÀI LIỆU THỰC CHIẾN</p>
-          <strong>12</strong>
-          <h3>Nhóm lệnh Ubuntu <code>.sh</code> đầy đủ</h3>
-          <p class="sb-lib-p">Từ cú pháp cơ bản, vòng lặp, pipe, xử lý văn bản, phân quyền, tiến trình cho tới quản trị <code>systemd</code>, mạng <code>SSH/curl</code>, nén <code>tar</code> và cài gói <code>APT</code> — tất cả ở cùng một chỗ.</p>
+          <strong>15</strong>
+          <h3>Nhóm lệnh Terminal &amp; Ubuntu <code>.sh</code> đầy đủ</h3>
+          <p class="sb-lib-p">Từ phiên Terminal (<code>tmux</code>, <code>vim</code>, <code>less</code>), cú pháp <code>.sh</code>, pipe, xử lý văn bản, phân quyền, ổ đĩa/phần cứng, nhị phân cho tới <code>systemd</code>, mạng <code>SSH/tcpdump</code> và <code>APT</code> — tất cả ở cùng một chỗ.</p>
           <a class="text-link" href="#archive">Tra cứu ngay <span aria-hidden="true">↑</span></a>
         </div>
       </div>
@@ -800,7 +800,7 @@
       </div>
       <p class="eyebrow reveal">NHÌN TỔNG THỂ HỆ CÔNG CỤ</p>
       <h2 class="display reveal">Mọi mảnh ghép Ubuntu .sh, <em>gắn kết chặt chẽ.</em></h2>
-      <p class="lead reveal">Từ 12 nhóm lệnh cốt lõi đến 6 mẫu script <code>.sh</code> hoàn chỉnh — mọi mục tra cứu đều liên kết chéo giúp bạn nhớ luôn cả cụm lệnh thường đi cùng trong thực tế.</p>
+      <p class="lead reveal">Từ 15 nhóm lệnh cốt lõi đến 6 mẫu script <code>.sh</code> hoàn chỉnh — mọi mục tra cứu đều liên kết chéo giúp bạn nhớ luôn cả cụm lệnh thường đi cùng trong thực tế.</p>
 
       <div class="owners-row">
         <!-- Daily Phone 1: Statistics Donut -->
@@ -810,13 +810,13 @@
               <div class="ios">
                 <div class="ios-status"><span>9:41</span><div class="ios-icons"><svg viewBox="0 0 18 12"><rect x="0" y="7" width="3" height="5" rx=".8"/><rect x="5" y="5" width="3" height="7" rx=".8"/><rect x="10" y="2.5" width="3" height="9.5" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 24 12"><rect x=".7" y=".7" width="20" height="10.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2.6" y="2.6" width="16.2" height="6.8" rx="1.2"/></svg></div></div>
                 <div class="ios-body">
-                  <div><p class="ios-h2">Thống kê</p><p class="ios-sub">Phân bổ 126 lệnh Ubuntu .sh</p></div>
+                  <div><p class="ios-h2">Thống kê</p><p class="ios-sub">Phân bổ 174 lệnh Ubuntu .sh</p></div>
                   <div class="ios-stats-hero">
-                    <div><p class="ios-kicker">TỔNG SỐ MỤC</p><div class="ios-stats-big">126</div></div>
+                    <div><p class="ios-kicker">TỔNG SỐ MỤC</p><div class="ios-stats-big">174</div></div>
                     <div style="text-align:right"><p class="ios-sub">Bash 5.2</p><b style="font:500 5.4cqw/1 var(--serif);color:var(--champagne)">Ubuntu LTS</b></div>
                   </div>
                   <div class="ios-stats-cards">
-                    <div class="ios-stats-card"><svg style="width:4cqw;height:4cqw;color:var(--champagne)"><use href="#i-bolt"/></svg><b>12<small>nhóm</small></b><span>ĐỦ MỌI TÁC VỤ .SH</span></div>
+                    <div class="ios-stats-card"><svg style="width:4cqw;height:4cqw;color:var(--champagne)"><use href="#i-bolt"/></svg><b>15<small>nhóm</small></b><span>ĐỦ MỌI TÁC VỤ .SH</span></div>
                     <div class="ios-stats-card"><svg style="width:4cqw;height:4cqw;color:var(--champagne)"><use href="#i-seal"/></svg><b>6<small>mẫu .sh</small></b><span>COPY CHẠY NGAY</span></div>
                   </div>
                   <div class="ios-donut-box">
@@ -828,7 +828,7 @@
                         <circle cx="60" cy="60" r="46" fill="none" stroke="#578cff" stroke-width="11" stroke-dasharray="0 289" stroke-dashoffset="-168" data-seg="0.58,0.82"/>
                         <circle cx="60" cy="60" r="46" fill="none" stroke="#e04850" stroke-width="11" stroke-dasharray="0 289" stroke-dashoffset="-237" data-seg="0.82,1.00"/>
                       </svg>
-                      <div class="ios-donut-center"><b>12</b><span>NHÓM</span></div>
+                      <div class="ios-donut-center"><b>15</b><span>NHÓM</span></div>
                     </div>
                   </div>
                 </div>
@@ -836,8 +836,8 @@
             </div>
           </div>
           <span>01 · PHÂN BỔ ĐẦY ĐỦ</span>
-          <h3>12 nhóm cân đối</h3>
-          <p>Bao phủ liền mạch từ Shebang, biến, vòng lặp, pipe, xử lý văn bản, phân quyền đến tiến trình, <code>systemd</code>, mạng <code>SSH</code> và <code>APT</code>.</p>
+          <h3>15 nhóm toàn diện</h3>
+          <p>Bao phủ liền mạch từ Terminal tương tác, Shebang, biến, pipe, xử lý văn bản, phân quyền, ổ đĩa/phần cứng, nhị phân đến <code>systemd</code>, mạng <code>SSH</code> và <code>APT</code>.</p>
         </div>
 
         <!-- Daily Phone 2: Gallery & Spec Battle Record -->
@@ -882,7 +882,7 @@
                         <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/>
                         <circle cx="60" cy="60" r="48" fill="none" stroke="#c9a961" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 301.6" data-ring="0.88" data-len="301.6" style="opacity:0"/>
                       </svg>
-                      <div class="ios-ring-text"><b>12<small>/12</small></b><span>NHÓM</span></div>
+                      <div class="ios-ring-text"><b>15<small>/15</small></b><span>NHÓM</span></div>
                     </div>
                   </div>
                   <div class="ios-medals">
@@ -912,12 +912,12 @@
         <article data-glint>
           <span>02 · CẢNH BÁO AN TOÀN RÕ RÀNG</span>
           <h3>Đánh dấu mọi lệnh có thể gây sự cố.</h3>
-          <p>Các lệnh cần đặc biệt cẩn trọng như <code>rm -rf</code>, <code>kill -9</code>, <code>eval</code>, <code>chmod -R</code>, <code>ufw enable</code> đều gắn nhãn đỏ kèm cách viết an toàn thay thế.</p>
+          <p>Các lệnh cần đặc biệt cẩn trọng như <code>rm -rf</code>, <code>dd</code>, <code>mkfs</code>, <code>fdisk</code>, <code>visudo</code>, <code>iptables</code>, <code>kill -9</code>, <code>eval</code> đều gắn nhãn đỏ kèm cách viết an toàn thay thế.</p>
         </article>
         <article data-glint>
           <span>03 · TRA CỨU TỨC THÌ KHÔNG ĐỘ TRỄ</span>
           <h3>Tìm tiếng Việt không dấu &amp; phím <code>/</code>.</h3>
-          <p>Gõ <code>nen file</code>, <code>phan quyen</code>, <code>tuong lua</code> hay <code>rsync</code> — kho 126 lệnh lọc ngay trên trình duyệt, không cần mạng hay tài khoản.</p>
+          <p>Gõ <code>nen file</code>, <code>phan quyen</code>, <code>tmux</code>, <code>ssh-keygen</code>, <code>dd</code> hay <code>ldd</code> — kho 174 lệnh lọc ngay trên trình duyệt, không cần mạng hay tài khoản.</p>
         </article>
       </div>
     </section>
@@ -1091,23 +1091,23 @@
           <p class="eyebrow">GIAI ĐOẠN 02 · TOÀN TẬP PRODUCTION</p>
           <h3>Làm chủ toàn bộ Shellfolio, <em>không bỏ sót.</em></h3>
           <div class="billing-toggle" role="group" aria-label="Chuyển đổi thông số bộ tài liệu">
-            <button type="button" data-billing="annual" aria-pressed="true">Kho lệnh <span>12 nhóm</span></button>
+            <button type="button" data-billing="annual" aria-pressed="true">Kho lệnh <span>15 nhóm</span></button>
             <button type="button" data-billing="monthly" aria-pressed="false">Mẫu .sh</button>
             <button type="button" data-billing="lifetime" aria-pressed="false">Offline</button>
           </div>
-          <p class="amount"><span id="premium-price">126</span> <small><span id="premium-period">lệnh chuẩn</span></small></p>
-          <p class="price-note" id="premium-billing">Bao phủ đủ 12 nhóm từ cơ bản, vòng lặp, xử lý text đến systemd &amp; mạng.</p>
+          <p class="amount"><span id="premium-price">174</span> <small><span id="premium-period">lệnh chuẩn</span></small></p>
+          <p class="price-note" id="premium-billing">Bao phủ đủ 15 nhóm từ Terminal, Bash .sh, SSH, ổ đĩa/phần cứng, nhị phân đến systemd &amp; mạng.</p>
           <ul class="check-list">
-            <li>Trọn vẹn 126 mục tra cứu tiếng Việt dễ hiểu cho Ubuntu &amp; GNU Bash 5.2</li>
+            <li>Trọn vẹn 174 mục tra cứu tiếng Việt dễ hiểu cho Ubuntu Terminal &amp; GNU Bash 5.2</li>
             <li>6 tệp mẫu <code>.sh</code> production (Skeleton, CLI getopts, Backup Cron, Deploy rsync, Log AWK, Bootstrap)</li>
-            <li>Cảnh báo an toàn chi tiết cho lệnh nguy hiểm (<code>rm</code>, <code>kill -9</code>, <code>eval</code>, <code>ufw</code>…)</li>
+            <li>Cảnh báo an toàn chi tiết cho lệnh nguy hiểm (<code>rm</code>, <code>dd</code>, <code>mkfs</code>, <code>fdisk</code>, <code>visudo</code>, <code>iptables</code>…)</li>
             <li>Đấu trường Spec Battle so sánh 15 công cụ + xuất ảnh Poster PNG <code>1080×1350</code></li>
             <li>Tải tệp thực thi <code>shellfolio-ubuntu-cheatsheet.sh</code> tra cứu ngay trên Terminal</li>
           </ul>
-          <p class="price-fine">Cập nhật theo chuẩn Ubuntu 22.04 / 24.04 LTS (<code>ss</code>, <code>ip</code>, <code>systemctl</code>, <code>journalctl</code>, <code>gpg --dearmor</code>).</p>
+          <p class="price-fine">Cập nhật theo chuẩn Ubuntu 22.04 / 24.04 LTS (<code>ss</code>, <code>ip</code>, <code>nft</code>, <code>systemctl</code>, <code>journalctl</code>, <code>gpg --dearmor</code>).</p>
         </article>
       </div>
-      <p class="pricing-footnote">Mẹo: nhấn nút <strong>Tải Ubuntu .sh Pack</strong> bên dưới để lưu trọn bộ 126 lệnh thành chính một file <code>.sh</code> tìm kiếm offline trên Ubuntu.</p>
+      <p class="pricing-footnote">Mẹo: nhấn nút <strong>Tải Ubuntu .sh Pack</strong> bên dưới để lưu trọn bộ 174 lệnh thành chính một file <code>.sh</code> tìm kiếm offline trên Ubuntu.</p>
     </section>
 
     <!-- SECTION 11: FAQ ACCORDION -->
@@ -1116,7 +1116,7 @@
         <div>
           <p class="eyebrow reveal">GIẢI ĐÁP NHANH</p>
           <h2 class="display reveal">Trước khi <em>gõ chmod +x.</em></h2>
-          <a class="text-link" href="#archive">Quay lại kho 126 lệnh <span aria-hidden="true">↑</span></a>
+          <a class="text-link" href="#archive">Quay lại kho 174 lệnh <span aria-hidden="true">↑</span></a>
         </div>
         <div>
           <details class="faq-item">
@@ -1148,11 +1148,11 @@
     </section>
 
     <!-- SECTION 12: FINAL DOWNLOAD CTA -->
-    <section id="telecharger" class="download chapter" aria-label="Tải bộ tra cứu 126 lệnh Ubuntu .sh offline.">
+    <section id="telecharger" class="download chapter" aria-label="Tải bộ tra cứu 174 lệnh Ubuntu Terminal &amp; .sh offline.">
       <img class="download-icon" src="icon-192.svg" width="84" height="84" alt="Biểu tượng Shellfolio">
       <p class="eyebrow reveal">BƯỚC TIẾP THEO</p>
-      <h2 class="display reveal">Lưu trọn 126 lệnh .sh <em>để tra cứu mọi lúc.</em></h2>
-      <p class="lead reveal">Tải tệp thực thi <code>shellfolio-ubuntu-cheatsheet.sh</code> chứa đầy đủ 12 nhóm lệnh, cú pháp chuẩn và mẹo tránh bẫy — chạy thẳng trên Terminal Ubuntu để tìm kiếm tức thì ngay cả khi không có mạng.</p>
+      <h2 class="display reveal">Lưu trọn 174 lệnh .sh <em>để tra cứu mọi lúc.</em></h2>
+      <p class="lead reveal">Tải tệp thực thi <code>shellfolio-ubuntu-cheatsheet.sh</code> chứa đầy đủ 15 nhóm lệnh, cú pháp chuẩn và mẹo tránh bẫy — chạy thẳng trên Terminal Ubuntu để tìm kiếm tức thì ngay cả khi không có mạng.</p>
       <button class="appstore-badge appstore-badge--large" type="button" data-download-pack aria-label="Tải xuống shellfolio-ubuntu-cheatsheet.sh">
         <img src="assets/img/apple/badge-download-sh.svg" width="182" height="48" alt="Tải Ubuntu .sh Pack">
       </button>
@@ -1167,7 +1167,7 @@
         </div>
         <p class="qr-text"><strong>Chạy máy chủ cục bộ trên Ubuntu?</strong>Chạy <code>./src/run.sh --scripts</code> trong thư mục dự án để đóng gói vào <code>./build/scripts</code> và mở tại <code>http://127.0.0.1:8765</code>.</p>
       </div>
-      <a class="text-link" href="#archive">Mở lại kho 126 lệnh Ubuntu .sh <span aria-hidden="true">↑</span></a>
+      <a class="text-link" href="#archive">Mở lại kho 174 lệnh Ubuntu .sh <span aria-hidden="true">↑</span></a>
     </section>
 
   </main>
@@ -1179,7 +1179,7 @@
         <a class="wordmark" href="#contenu"><img src="favicon.svg" width="26" height="26" alt="Shellfolio">SHELLFOLIO</a>
         <p>Nghệ thuật tự động hóa Ubuntu bằng file .sh.</p>
         <div class="footer-actions">
-          <a class="text-link" href="#archive">Kho 126 lệnh <span aria-hidden="true">↑</span></a>
+          <a class="text-link" href="#archive">Kho 174 lệnh <span aria-hidden="true">↑</span></a>
           <a class="text-link" href="#specbattle">Spec Battle <span aria-hidden="true">↑</span></a>
           <a class="text-link" href="#stories">Lịch sử Shell <span aria-hidden="true">↑</span></a>
           <a class="text-link" href="#contenu">Về đầu trang <span aria-hidden="true">↑</span></a>
@@ -1188,7 +1188,7 @@
 
       <div class="footer-links">
         <nav aria-label="Liên kết nhanh">
-          <a href="#archive">Tra cứu 126 lệnh</a>
+          <a href="#archive">Tra cứu 174 lệnh</a>
           <a href="#garage">Trình diễn</a>
           <a href="#echeances">ShellCheck &amp; Cron</a>
           <a href="#stories">Lịch sử Shell</a>
@@ -1259,6 +1259,7 @@
   <script src="assets/data/demo-data.js" defer></script>
   <script src="assets/data/commands-part1.js" defer></script>
   <script src="assets/data/commands-part2.js" defer></script>
+  <script src="assets/data/commands-part3.js" defer></script>
   <script src="assets/js/studio-textures.js" defer></script>
   <script src="assets/js/signature.js" defer></script>
   <script src="assets/js/site.js" defer></script>

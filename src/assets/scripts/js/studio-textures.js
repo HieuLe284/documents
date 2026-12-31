@@ -595,7 +595,7 @@
     drawTracked(ctx, "◦  KHO LỆNH BASH  ◦", 58 * s, 552 * s, 6 * s);
     ctx.font = "500 " + Math.round(142 * s) + "px " + FONT_SERIF;
     ctx.fillStyle = "#f5f2ea";
-    ctx.fillText("126 lệnh", 54 * s, 718 * s);
+    ctx.fillText("174 lệnh", 54 * s, 718 * s);
 
     /* 5. stats (40, 842, 1280, 996) */
     rrect(ctx, 54 * s, 856 * s, 1212 * s, 128 * s, 34 * s);
@@ -605,7 +605,7 @@
     ctx.font = "500 " + Math.round(34 * s) + "px " + FONT_SANS;
     ctx.fillStyle = "rgba(245,242,234,0.86)";
     ctx.textAlign = "center";
-    ctx.fillText("12 nhóm  ·  6 mẫu .sh  ·  Ubuntu 24.04", W * 0.5, 932 * s);
+    ctx.fillText("15 nhóm  ·  6 mẫu .sh  ·  Ubuntu 24.04", W * 0.5, 932 * s);
     ctx.textAlign = "left";
 
     /* 6. actions (44, 1044, 1282, 1178) */
