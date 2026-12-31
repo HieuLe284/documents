@@ -135,6 +135,13 @@
     var cmdControls = root.querySelector("[data-cmd-controls]");
     var modal = DOC.querySelector("#cmd-modal");
     var modalBody = modal && modal.querySelector("[data-cmd-modal-body]");
+    var modalNav = modal && modal.querySelector("[data-cmd-modal-nav]");
+    if (modal && !modalNav) {
+      modalNav = DOC.createElement("div");
+      modalNav.className = "cmd-modal-nav";
+      modalNav.setAttribute("data-cmd-modal-nav", "");
+      modal.appendChild(modalNav);
+    }
 
     var state = {
       mode: "commands",
@@ -262,6 +269,61 @@
       }).join("");
     }
 
+    function getNavContext(id) {
+      var list = filterCommands();
+      var idx = -1;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].id === id) { idx = i; break; }
+      }
+      if (idx === -1) {
+        list = COMMANDS;
+        for (var j = 0; j < list.length; j++) {
+          if (list[j].id === id) { idx = j; break; }
+        }
+      }
+      return {
+        list: list,
+        index: idx,
+        prev: idx > 0 ? list[idx - 1] : null,
+        next: idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null
+      };
+    }
+
+    function renderModalNav(id) {
+      if (!modalNav) return;
+      var nav = getNavContext(id);
+      var prevCmd = nav.prev ? esc(nav.prev.cmd) : "Đầu danh sách";
+      var nextCmd = nav.next ? esc(nav.next.cmd) : "Cuối danh sách";
+      var posText = nav.index >= 0 ? "<strong>" + (nav.index + 1) + "</strong> / " + nav.list.length : "";
+
+      modalNav.innerHTML =
+        '<button type="button" class="cmd-nav-btn cmd-nav-btn--prev" data-modal-nav="prev"' + (nav.prev ? "" : " disabled") + ' aria-label="Lệnh trước">' +
+          '<span class="cmd-nav-arrow" aria-hidden="true">←</span>' +
+          '<span class="cmd-nav-meta">' +
+            '<span class="cmd-nav-dir">Prev</span>' +
+            '<span class="cmd-nav-cmd">' + prevCmd + "</span>" +
+          "</span>" +
+        "</button>" +
+        '<div class="cmd-modal-pos">' +
+          '<span class="cmd-nav-count">' + posText + "</span>" +
+          '<span class="cmd-nav-kbd" aria-hidden="true">← →</span>' +
+        "</div>" +
+        '<button type="button" class="cmd-nav-btn cmd-nav-btn--next" data-modal-nav="next"' + (nav.next ? "" : " disabled") + ' aria-label="Lệnh tiếp theo">' +
+          '<span class="cmd-nav-meta">' +
+            '<span class="cmd-nav-dir">Next</span>' +
+            '<span class="cmd-nav-cmd">' + nextCmd + "</span>" +
+          "</span>" +
+          '<span class="cmd-nav-arrow" aria-hidden="true">→</span>' +
+        "</button>";
+    }
+
+    function stepModal(delta) {
+      if (!modal || !modal.open) return;
+      var nav = getNavContext(modal.dataset.currentId);
+      var target = delta < 0 ? nav.prev : nav.next;
+      if (target) openCommandModal(target.id);
+    }
+
     function openCommandModal(id) {
       var item = cmdMap[id];
       if (!item || !modal || !modalBody) return;
@@ -313,6 +375,7 @@
         ) : "");
 
       modal.dataset.currentId = item.id;
+      renderModalNav(item.id);
       modal.querySelector(".cmd-modal-scroll").scrollTop = 0;
       if (!modal.open) modal.showModal();
     }
@@ -357,6 +420,13 @@
       });
     }
     DOC.addEventListener("keydown", function (e) {
+      if (modal && modal.open && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var activeTag = (DOC.activeElement && DOC.activeElement.tagName) || "";
+        if (activeTag !== "INPUT" && activeTag !== "TEXTAREA") {
+          if (e.key === "ArrowLeft") { e.preventDefault(); stepModal(-1); return; }
+          if (e.key === "ArrowRight") { e.preventDefault(); stepModal(1); return; }
+        }
+      }
       if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
         var tag = (DOC.activeElement && DOC.activeElement.tagName) || "";
         if (tag !== "INPUT" && tag !== "TEXTAREA" && !(modal && modal.open)) {
@@ -450,6 +520,11 @@
     if (modal) {
       modal.addEventListener("click", function (e) {
         if (e.target.closest("[data-close]") || e.target === modal) { closeModal(modal); return; }
+        var navBtn = e.target.closest("[data-modal-nav]");
+        if (navBtn && !navBtn.disabled) {
+          stepModal(navBtn.getAttribute("data-modal-nav") === "prev" ? -1 : 1);
+          return;
+        }
         var rel = e.target.closest("[data-open-rel]");
         if (rel) { openCommandModal(rel.getAttribute("data-open-rel")); return; }
         var mc = e.target.closest("[data-modal-copy]");
