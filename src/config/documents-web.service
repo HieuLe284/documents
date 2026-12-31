@@ -1,0 +1,14 @@
+[Unit]
+Description=Rustfolio & Shellfolio Private Web Hub (Tailscale)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hieu/workspace/Technical/documents
+ExecStart=/usr/bin/env bash /home/hieu/workspace/Technical/documents/src/run.sh --tailscale
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

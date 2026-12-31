@@ -6,8 +6,25 @@ SRC_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 ROOT_DIR="$(cd -- "$SRC_DIR/.." && pwd -P)"
 BUILD_DIR="$ROOT_DIR/build"
 CONFIG_DIR="config"
-PORT="${PORT:-8765}"
-HOST="${HOST:-127.0.0.1}"
+TAILSCALE_CONF="$SRC_DIR/$CONFIG_DIR/tailscale.conf"
+PORTAL_HTML="$CONFIG_DIR/index-portal.html"
+
+TAILSCALE_HOST="100.109.199.118"
+TAILSCALE_PORT="8765"
+TAILSCALE_ALLOWED_IPS="127.0.0.1,::1,100.109.199.118,100.74.85.115,100.125.87.1"
+
+ENV_HOST="${HOST:-}"
+ENV_PORT="${PORT:-}"
+ENV_ALLOWED_IPS_SET=0
+ENV_ALLOWED_IPS=""
+if [[ ${ALLOWED_IPS+x} ]]; then
+    ENV_ALLOWED_IPS_SET=1
+    ENV_ALLOWED_IPS="$ALLOWED_IPS"
+fi
+
+HOST=""
+PORT=""
+ALLOWED_IPS=""
 
 TARGET=""
 TARGET_BUILD_DIR=""
@@ -28,19 +45,27 @@ Cách dùng: ./src/run.sh <tùy chọn>
 Các tùy chọn:
   --rust            Kiểm tra, đóng gói Rustfolio vào ./build/rust và khởi chạy HTTP server
   --scripts         Kiểm tra, đóng gói Shellfolio vào ./build/scripts và khởi chạy HTTP server
-  --build           Kiểm tra và đóng gói cả 2 dự án (Rustfolio & Shellfolio) vào ./build
+  --tailscale       Đóng gói cổng Hub + cả 2 dự án vào ./build và mở server trên IP Tailscale
+  --build           Kiểm tra và đóng gói cổng Hub + cả 2 dự án vào ./build (không chạy server)
   clean, --clean    Xóa toàn bộ thư mục ./build
   help, -h, --help  Hiển thị hướng dẫn này
 
-Biến môi trường (áp dụng cho --rust và --scripts):
+Cấu hình mặc định:
+  Tệp src/config/tailscale.conf định nghĩa TAILSCALE_HOST, TAILSCALE_PORT và TAILSCALE_ALLOWED_IPS.
+  Với --rust / --scripts: tự động dùng IP Tailscale nếu đang hoạt động, ngược lại dự phòng 127.0.0.1.
+  Với --tailscale: yêu cầu IP Tailscale đang hoạt động (trừ khi ghi đè bằng biến HOST).
+
+Biến môi trường ghi đè (ưu tiên cao hơn src/config/tailscale.conf):
+  HOST              Địa chỉ lắng nghe (mặc định theo tailscale.conf)
   PORT              Cổng máy chủ (1-65535, mặc định: 8765)
-  HOST              Địa chỉ lắng nghe (mặc định: 127.0.0.1)
+  ALLOWED_IPS       Danh sách IP được phép truy cập, phân tách bởi dấu phẩy (rỗng = cho phép tất cả)
 
 Ví dụ:
+  ./src/run.sh --tailscale
   ./src/run.sh --build
   ./src/run.sh --rust
   PORT=9000 ./src/run.sh --scripts
-  HOST=0.0.0.0 PORT=8080 ./src/run.sh --rust
+  HOST=127.0.0.1 ./src/run.sh --tailscale
   ./src/run.sh clean
 EOF
 }
@@ -71,7 +96,61 @@ require_python3() {
     fi
 }
 
-func "Environment validation"
+func "Tailscale configuration and environment validation"
+trim_ws() {
+    local text="$1"
+    text="${text#"${text%%[![:space:]]*}"}"
+    text="${text%"${text##*[![:space:]]}"}"
+    printf '%s\n' "$text"
+}
+
+strip_quotes() {
+    local text="$1"
+    if [[ ${#text} -ge 2 ]]; then
+        if [[ "${text:0:1}" == '"' && "${text: -1}" == '"' ]]; then
+            text="${text:1:${#text}-2}"
+        elif [[ "${text:0:1}" == "'" && "${text: -1}" == "'" ]]; then
+            text="${text:1:${#text}-2}"
+        fi
+    fi
+    printf '%s\n' "$text"
+}
+
+load_tailscale_config() {
+    local key="" value=""
+
+    if [[ -f "$TAILSCALE_CONF" ]]; then
+        while IFS='=' read -r key value || [[ -n "$key" || -n "$value" ]]; do
+            key="${key%$'\r'}"
+            value="${value%$'\r'}"
+            key="$(trim_ws "$key")"
+            if [[ -z "$key" || "$key" == \#* ]]; then
+                continue
+            fi
+            value="$(trim_ws "$value")"
+            value="$(strip_quotes "$value")"
+            case "$key" in
+                TAILSCALE_HOST) TAILSCALE_HOST="$value" ;;
+                TAILSCALE_PORT) TAILSCALE_PORT="$value" ;;
+                TAILSCALE_ALLOWED_IPS) TAILSCALE_ALLOWED_IPS="$value" ;;
+                *) warn "Bỏ qua khóa không hỗ trợ trong src/$CONFIG_DIR/tailscale.conf: '$key'" ;;
+            esac
+        done < "$TAILSCALE_CONF"
+    fi
+
+    if [[ -n "$ENV_PORT" ]]; then
+        PORT="$ENV_PORT"
+    else
+        PORT="$TAILSCALE_PORT"
+    fi
+
+    if [[ "$ENV_ALLOWED_IPS_SET" -eq 1 ]]; then
+        ALLOWED_IPS="$ENV_ALLOWED_IPS"
+    else
+        ALLOWED_IPS="$TAILSCALE_ALLOWED_IPS"
+    fi
+}
+
 validate_port() {
     local port="$1"
     if [[ ! "$port" =~ ^[1-9][0-9]{0,4}$ ]] || (( port < 1 || port > 65535 )); then
@@ -83,6 +162,92 @@ validate_host() {
     local host="$1"
     if [[ -z "$host" || "$host" == -* || "$host" =~ [[:space:]] ]]; then
         error "Địa chỉ host không hợp lệ: '$host'"
+    fi
+}
+
+validate_allowed_ips() {
+    local raw="$1"
+    local cleaned="${raw//[[:space:]]/}"
+    local item
+    local -a parts=() normalized=()
+
+    if [[ -z "$cleaned" ]]; then
+        ALLOWED_IPS=""
+        return 0
+    fi
+
+    if [[ ! "$cleaned" =~ ^[0-9a-fA-F.:,]+$ ]]; then
+        error "Danh sách ALLOWED_IPS không hợp lệ: '$raw'"
+    fi
+
+    IFS=',' read -r -a parts <<< "$cleaned"
+    if [[ ${#parts[@]} -gt 0 ]]; then
+        for item in "${parts[@]}"; do
+            [[ -n "$item" ]] || continue
+            normalized+=("$item")
+        done
+    fi
+
+    if [[ ${#normalized[@]} -eq 0 ]]; then
+        error "Danh sách ALLOWED_IPS không hợp lệ: '$raw'"
+    fi
+
+    ALLOWED_IPS=""
+    for item in "${normalized[@]}"; do
+        if [[ -n "$ALLOWED_IPS" ]]; then
+            ALLOWED_IPS+=",$item"
+        else
+            ALLOWED_IPS="$item"
+        fi
+    done
+}
+
+is_local_ip_available() {
+    local ip="$1"
+    local addrs=""
+
+    if command -v ip >/dev/null 2>&1; then
+        if [[ "$ip" == *:* ]]; then
+            addrs="$(ip -6 -o addr show 2>/dev/null || true)"
+        else
+            addrs="$(ip -4 -o addr show 2>/dev/null || true)"
+        fi
+        [[ "$addrs" == *" $ip/"* ]]
+        return
+    fi
+
+    if command -v tailscale >/dev/null 2>&1; then
+        addrs="$(tailscale ip -4 2>/dev/null || true)"
+        printf '%s\n' "$addrs" | grep -Fx -- "$ip" >/dev/null
+        return
+    fi
+
+    return 0
+}
+
+resolve_bind_host() {
+    local strict="$1"
+
+    if [[ -n "$ENV_HOST" ]]; then
+        HOST="$ENV_HOST"
+        return 0
+    fi
+
+    validate_host "$TAILSCALE_HOST"
+
+    if [[ "$strict" -eq 1 ]]; then
+        if ! is_local_ip_available "$TAILSCALE_HOST"; then
+            error "IP Tailscale $TAILSCALE_HOST chưa hoạt động trên máy hiện tại (kiểm tra 'tailscale status', chạy 'sudo tailscale up', hoặc cập nhật src/$CONFIG_DIR/tailscale.conf)"
+        fi
+        HOST="$TAILSCALE_HOST"
+        return 0
+    fi
+
+    if is_local_ip_available "$TAILSCALE_HOST"; then
+        HOST="$TAILSCALE_HOST"
+    else
+        warn "IP Tailscale $TAILSCALE_HOST chưa hoạt động trên máy hiện tại, chuyển sang 127.0.0.1"
+        HOST="127.0.0.1"
     fi
 }
 
@@ -263,38 +428,103 @@ stage_target() {
 }
 
 func "Local HTTP server"
-serve_target() {
-    echo "==> [3/3] Khởi chạy máy chủ web $PROJECT_NAME..."
-    echo "    Thư mục: $TARGET_BUILD_DIR"
-    echo "    URL: http://$HOST:$PORT/"
-    echo "    Nhấn Ctrl+C để dừng."
+serve_directory() {
+    local serve_dir="$1" label="$2" mode="$3"
+    local allowed_display="tất cả (không giới hạn)"
 
-    exec python3 - "$TARGET_BUILD_DIR" "$HOST" "$PORT" <<'PY'
+    if [[ -n "$ALLOWED_IPS" ]]; then
+        allowed_display="$ALLOWED_IPS"
+    fi
+
+    if [[ "$mode" == "tailscale" ]]; then
+        echo "==> Khởi chạy máy chủ web $label (Tailscale)..."
+        echo "    Thư mục     : $serve_dir"
+        echo "    Portal      : http://$HOST:$PORT/"
+        echo "    Rustfolio   : http://$HOST:$PORT/rust/"
+        echo "    Shellfolio  : http://$HOST:$PORT/scripts/"
+        echo "    IP cho phép : $allowed_display"
+        echo "    Nhấn Ctrl+C để dừng."
+    else
+        echo "==> [3/3] Khởi chạy máy chủ web $label..."
+        echo "    Thư mục     : $serve_dir"
+        echo "    URL         : http://$HOST:$PORT/"
+        echo "    IP cho phép : $allowed_display"
+        echo "    Nhấn Ctrl+C để dừng."
+    fi
+
+    exec python3 - "$serve_dir" "$HOST" "$PORT" "$ALLOWED_IPS" <<'PY'
 import functools
 import http.server
 import mimetypes
+import socket
 import sys
 
 directory, host, port = sys.argv[1], sys.argv[2], int(sys.argv[3])
+allowed_raw = sys.argv[4].strip() if len(sys.argv) > 4 else ""
+allowed_ips = {ip.strip() for ip in allowed_raw.split(",") if ip.strip()}
+
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("image/svg+xml", ".svg")
 mimetypes.add_type("application/json", ".json")
 
+
+def normalize_ip(ip):
+    if ip.startswith("::ffff:"):
+        return ip[7:]
+    return ip
+
+
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def _client_allowed(self):
+        if not allowed_ips:
+            return True
+        return normalize_ip(self.client_address[0]) in allowed_ips
+
+    def _send_forbidden(self, send_body=True):
+        client_ip = normalize_ip(self.client_address[0])
+        body = f"403 Forbidden: IP {client_ip} không được phép truy cập.\n".encode("utf-8")
+        self.send_response(403)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if send_body:
+            self.wfile.write(body)
+
+    def do_GET(self):
+        if not self._client_allowed():
+            self._send_forbidden(send_body=True)
+            return
+        super().do_GET()
+
+    def do_HEAD(self):
+        if not self._client_allowed():
+            self._send_forbidden(send_body=False)
+            return
+        super().do_HEAD()
+
     def end_headers(self):
         self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
+
 handler = functools.partial(QuietHandler, directory=directory)
+if ":" in host:
+    http.server.ThreadingHTTPServer.address_family = socket.AF_INET6
 http.server.ThreadingHTTPServer.allow_reuse_address = True
+
 with http.server.ThreadingHTTPServer((host, port), handler) as httpd:
-    httpd.serve_forever()
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
 PY
 }
 
 func "[MAIN] Main workflow"
 build_all() {
     local rust_count scripts_count
+
+    [[ -f "$SRC_DIR/$PORTAL_HTML" ]] || error "Thiếu tệp bắt buộc: src/$PORTAL_HTML"
 
     configure_target "rust"
     echo "==> [1/3] Kiểm tra cấu trúc tệp dự án $PROJECT_NAME..."
@@ -304,7 +534,7 @@ build_all() {
     echo "==> [2/3] Kiểm tra cấu trúc tệp dự án $PROJECT_NAME..."
     verify_target
 
-    echo "==> [3/3] Đóng gói cả 2 dự án vào ./build..."
+    echo "==> [3/3] Đóng gói cổng Hub và cả 2 dự án vào ./build..."
     clean_build_dir
     mkdir -p "$BUILD_DIR"
 
@@ -316,7 +546,10 @@ build_all() {
     stage_target
     scripts_count="$LAST_ASSET_COUNT"
 
-    echo "==> Hoàn tất đóng gói cả 2 dự án:"
+    cp -- "$SRC_DIR/$PORTAL_HTML" "$BUILD_DIR/index.html"
+
+    echo "==> Hoàn tất đóng gói:"
+    echo "    - Portal     : $BUILD_DIR/index.html"
     echo "    - Rustfolio  : $BUILD_DIR/rust ($rust_count tệp)"
     echo "    - Shellfolio : $BUILD_DIR/scripts ($scripts_count tệp)"
 }
@@ -324,8 +557,11 @@ build_all() {
 run_target() {
     local target_name="$1"
 
-    validate_port "$PORT"
+    load_tailscale_config
+    resolve_bind_host 0
     validate_host "$HOST"
+    validate_port "$PORT"
+    validate_allowed_ips "$ALLOWED_IPS"
     require_python3
 
     configure_target "$target_name"
@@ -335,12 +571,24 @@ run_target() {
     echo "==> [2/3] Đóng gói bản sản xuất $PROJECT_NAME vào ./build/$TARGET..."
     stage_target
 
-    serve_target
+    serve_directory "$TARGET_BUILD_DIR" "$PROJECT_NAME" "single"
+}
+
+run_tailscale() {
+    load_tailscale_config
+    resolve_bind_host 1
+    validate_host "$HOST"
+    validate_port "$PORT"
+    validate_allowed_ips "$ALLOWED_IPS"
+    require_python3
+
+    build_all
+    serve_directory "$BUILD_DIR" "Documents Hub" "tailscale"
 }
 
 main() {
     if [[ $# -eq 0 ]]; then
-        usage_error "Cần truyền đúng 1 tùy chọn (--rust, --scripts, --build, clean hoặc help)"
+        usage_error "Cần truyền đúng 1 tùy chọn (--rust, --scripts, --tailscale, --build, clean hoặc help)"
     fi
 
     if [[ $# -gt 1 ]]; then
@@ -353,6 +601,9 @@ main() {
             ;;
         --scripts)
             run_target "scripts"
+            ;;
+        --tailscale)
+            run_tailscale
             ;;
         --build)
             build_all

@@ -27,25 +27,43 @@ Trang web tra cứu chuyên sâu toàn bộ các lệnh, cú pháp, kiểu dữ 
 
 Không cần cài đặt framework hay `npm`. Một script `src/run.sh` duy nhất quản lý cả hai dự án web (`src/assets/rust` — **Rustfolio** và `src/assets/scripts` — **Shellfolio** cùng các tệp cấu hình/HTML trong `src/config`):
 
-1. **Build cả 2 dự án vào `./build` (`./build/rust` và `./build/scripts`):**
+1. **Chạy cả 2 web qua Tailscale (khuyên dùng cho máy ở nhà & điện thoại):**
    ```bash
    chmod +x src/run.sh
+   ./src/run.sh --tailscale
+   ```
+   Cấu hình IP trong `src/config/tailscale.conf` (`100.109.199.118`, chỉ cho phép máy hiện tại, máy ở nhà `100.74.85.115` và điện thoại `100.125.87.1`):
+   - Trang chọn 2 web: `http://100.109.199.118:8765/`
+   - Web Rust (Rustfolio): `http://100.109.199.118:8765/rust/`
+   - Web Scripts (Shellfolio): `http://100.109.199.118:8765/scripts/`
+
+2. **Build cả 2 dự án vào `./build` (`./build/index.html`, `./build/rust` và `./build/scripts`):**
+   ```bash
    ./src/run.sh --build
    ```
 
-2. **Chạy web Rust (Rustfolio — 150 lệnh Rust kèm đối chiếu C++):**
+3. **Chạy riêng từng web (tự động lắng nghe trên IP Tailscale nếu đang bật, hoặc dự phòng `127.0.0.1`):**
    ```bash
    ./src/run.sh --rust
-   ```
-   Mở trình duyệt tại `http://127.0.0.1:8765/`.
-
-3. **Chạy web Scripts (Shellfolio — 126 lệnh Ubuntu `.sh` & 6 mẫu script):**
-   ```bash
    ./src/run.sh --scripts
    ```
-   Mở trình duyệt tại `http://127.0.0.1:8765/`.
 
 4. **Dọn thư mục `./build` sau khi kiểm tra:**
    ```bash
    ./src/run.sh clean
    ```
+
+### Chạy nền 24/7 qua Tailscale (tùy chọn)
+
+- Nếu Ubuntu đang bật UFW, chỉ mở cổng `8765` trên card `tailscale0` cho đúng máy ở nhà và điện thoại:
+  ```bash
+  sudo ufw allow in on tailscale0 from 100.74.85.115 to 100.109.199.118 port 8765 proto tcp
+  sudo ufw allow in on tailscale0 from 100.125.87.1 to 100.109.199.118 port 8765 proto tcp
+  ```
+- Để web tự chạy ngầm kể cả khi đóng Terminal, dùng mẫu `src/config/documents-web.service`:
+  ```bash
+  mkdir -p ~/.config/systemd/user
+  cp src/config/documents-web.service ~/.config/systemd/user/
+  systemctl --user daemon-reload
+  systemctl --user enable --now documents-web.service
+  ```
